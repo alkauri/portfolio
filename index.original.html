@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Kauri — Informatics Student & Computer Vision Enthusiast</title>
+<meta name="description" content="Portofolio Al Kauri, mahasiswa Informatika Universitas Bengkulu. Computer Vision, web development, dan eksperimen AI agentic.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Al Kauri — Informatics Student & Computer Vision Enthusiast">
+<meta property="og:description" content="Portofolio Al Kauri, mahasiswa Informatika Universitas Bengkulu. Computer Vision, web development, dan eksperimen AI agentic.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bff0ff'/%3E%3Cstop offset='1' stop-color='%2367c6ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23081220'/%3E%3Cpath d='M32 50c-1 0-2-1-2-2V20c0-1 1-2 2-2s2 1 2 2v28c0 1-1 2-2 2z' fill='url(%23g)'/%3E%3Cpath d='M14 40c8-10 28-12 36-4-10-2-26 0-36 4z' fill='url(%23g)' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/suisui.webp" fetchpriority="high">
+<style>
+  :root{
+    --bg-0:#050a12;
+    --bg-1:#08111d;
+    --bg-2:#0b1826;
+    --bg-0-rgb:5,10,18;
+    --card-rgb:12,26,41;
+    --ice:#bfefff;
+    --ice-2:#7dd3fc;
+    --ice-3:#3ea9d4;
+    --ice-rgb:125,211,252;
+    --glow:rgba(125,211,252,.35);
+    --text:#e8f4fb;
+    --muted:#93aec2;
+    --line:rgba(160,214,240,.14);
+    --card:rgba(12,26,41,.72);
+    --max:1120px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  [data-theme="fusion"]{
+    --bg-0:#140303;
+    --bg-1:#1b0505;
+    --bg-2:#260a0a;
+    --bg-0-rgb:20,3,3;
+    --card-rgb:40,12,12;
+    --ice:#ffbcbc;
+    --ice-2:#ff8b8b;
+    --ice-3:#e05050;
+    --ice-rgb:255,139,139;
+    --glow:rgba(255,139,139,.35);
+    --text:#fbeeee;
+    --muted:#c69c9c;
+    --line:rgba(250,170,170,.14);
+    --card:rgba(40,12,12,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg-0);
+    color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(var(--ice-rgb),.25);color:#fff}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  :focus-visible{outline:2px solid var(--ice-2);outline-offset:3px;border-radius:4px}
+  .skip{
+    position:fixed;top:-64px;left:14px;z-index:100;padding:10px 18px;border-radius:10px;
+    background:var(--ice);color:#04121d;font-size:13px;font-weight:600;
+    transition:top .25s var(--ease);
+  }
+  .skip:focus{top:14px}
+
+  /* ---------- background layers ---------- */
+  .bg-layers{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+  .bg-layers::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 600px at 78% -10%,rgba(var(--ice-rgb),.20),transparent 60%),
+      radial-gradient(700px 500px at 10% 10%,rgba(var(--ice-rgb),.10),transparent 65%),
+      radial-gradient(1000px 700px at 50% 110%,rgba(var(--ice-rgb),.14),transparent 65%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-0) 70%);
+  }
+  /* Soft radial gradients instead of animated blur filters: same look, no per-frame re-rasterization. */
+  .mist{
+    position:absolute;border-radius:50%;opacity:.55;pointer-events:none;
+    background:radial-gradient(circle,rgba(var(--ice-rgb),.28) 0%,rgba(var(--ice-rgb),.10) 42%,rgba(var(--ice-rgb),0) 70%);
+    animation:drift 26s var(--ease) infinite alternate;
+    will-change:transform;
+  }
+  .mist.m1{width:520px;height:520px;top:-160px;right:-120px}
+  .mist.m2{width:420px;height:420px;top:38%;left:-180px;animation-delay:-9s;opacity:.4}
+  .mist.m3{width:360px;height:360px;bottom:-120px;left:42%;animation-delay:-16s;opacity:.3}
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(40px,-30px,0) scale(1.12)}
+  }
+  #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+  /* ---------- layout ---------- */
+  .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+  section{padding:96px 0;position:relative;scroll-margin-top:86px}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--ice-2);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--ice-2),transparent)}
+  h2.title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(30px,4vw,44px);line-height:1.15;margin:14px 0 16px;letter-spacing:.01em;
+  }
+  .lead{color:var(--muted);max-width:62ch}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .35s var(--ease),border-color .35s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(var(--bg-0-rgb),.96);
+    border-bottom-color:var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:500;letter-spacing:.06em}
+  .brand svg{width:30px;height:30px;filter:drop-shadow(0 0 10px var(--glow))}
+  .brand span{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
+  .brand small{
+    display:block;font-family:"JetBrains Mono",monospace;font-size:8.5px;
+    letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:-4px;
+  }
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{
+    font-size:13px;color:var(--muted);letter-spacing:.04em;position:relative;
+    transition:color .25s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-7px;width:0;height:1px;
+    background:var(--ice-2);transition:width .3s var(--ease);
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text)}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{
+    border:1px solid rgba(125,211,252,.35);border-radius:999px;padding:8px 18px;
+    font-size:12.5px;color:var(--ice);transition:.3s var(--ease);
+  }
+  .nav-cta:hover{background:rgba(125,211,252,.12);box-shadow:0 0 24px rgba(125,211,252,.18)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;color:var(--text);cursor:pointer}
+  .burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;padding-bottom:70px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+    border:1px solid rgba(125,211,252,.28);background:rgba(125,211,252,.06);
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ice);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ice-2);
+    box-shadow:0 0 10px var(--ice-2);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+  h1{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(46px,7vw,80px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 6px;
+  }
+  h1 .frost{
+    background:linear-gradient(120deg,#fff 0%,var(--ice) 40%,var(--ice-2) 72%,var(--ice-3) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(18px,2.2vw,23px);
+    color:var(--ice);opacity:.85;margin-bottom:20px;
+  }
+  .hero-desc{color:var(--muted);max-width:52ch;margin-bottom:34px}
+  .hero-desc strong{color:#d7ecf7;font-weight:500}
+  .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;
+    font-size:13.5px;letter-spacing:.02em;transition:.3s var(--ease);cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--ice),var(--ice-2) 55%,var(--ice-3));
+    color:#04121d;font-weight:600;box-shadow:0 8px 30px rgba(var(--ice-rgb),.22);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(var(--ice-rgb),.32)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:rgba(var(--ice-rgb),.5);background:rgba(var(--ice-rgb),.07)}
+  .mini-stats{display:flex;gap:30px;margin-top:44px;flex-wrap:wrap}
+  .mini-stats div{border-left:1px solid var(--line);padding-left:16px}
+  .mini-stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--ice)}
+  .mini-stats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- hero art (Suisui portrait + Glacio mist) ---------- */
+  .art{position:relative;display:grid;place-items:center;min-height:576px;perspective:900px}
+  .art-glow{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(125,211,252,.20) 0%,rgba(80,140,200,.09) 42%,transparent 68%);
+    pointer-events:none;
+  }
+  .rings{position:absolute;width:420px;height:420px;pointer-events:none}
+  .rings i{
+    position:absolute;inset:0;border:1px solid rgba(150,220,245,.16);border-radius:50%;
+    animation:ring 9s linear infinite;
+  }
+  .rings i:nth-child(2){inset:34px;animation-duration:13s;animation-direction:reverse;border-style:dashed}
+  .rings i:nth-child(3){inset:68px;animation-duration:18s;border-color:rgba(150,220,245,.10)}
+  @keyframes ring{to{transform:rotate(360deg)}}
+
+  /* faint fan emblem behind the character */
+  .fan-bg{
+    position:absolute;width:min(600px,128%);top:-3%;z-index:0;opacity:.13;
+    pointer-events:none;user-select:none;
+  }
+
+  .fan-wrap{
+    position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+    width:min(370px,38vh,78vw);transform-style:preserve-3d;transition:transform .25s ease-out;
+  }
+  .portrait{position:relative;width:100%;animation:float 8s ease-in-out infinite;will-change:transform}
+  .portrait img{
+    position:relative;z-index:1;width:100%;height:auto;display:block;
+    filter:drop-shadow(0 22px 38px rgba(2,8,16,.6)) drop-shadow(0 0 26px rgba(125,211,252,.20));
+  }
+  .pedestal{
+    position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+    width:64%;height:26px;border-radius:50%;z-index:0;
+    background:radial-gradient(ellipse at center,rgba(125,211,252,.38),rgba(125,211,252,0) 70%);
+  }
+  .heart{
+    position:absolute;z-index:2;top:0;right:-14px;
+    display:inline-flex;align-items:center;gap:5px;
+    height:27px;padding:0 11px;border-radius:999px;
+    border:1px solid rgba(255,194,212,.45);background:rgba(8,17,29,.82);
+    color:#ffc2d4;font-family:"JetBrains Mono",monospace;font-size:9px;
+    letter-spacing:.14em;text-transform:lowercase;white-space:nowrap;cursor:help;
+    box-shadow:0 0 18px rgba(var(--ice-rgb),.22);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .portrait-info{
+    position:relative;z-index:2;margin-top:8px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .portrait-info .p-name{
+    font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;
+    line-height:1.1;color:var(--ice);letter-spacing:.02em;
+  }
+  .portrait-info .p-role{
+    font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .portrait-info .p-role em{font-style:normal;color:var(--ice-2)}
+
+  .breath{
+    margin-top:12px;width:230px;text-align:center;font-family:"JetBrains Mono",monospace;
+    font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+  .breath .bar{height:3px;border-radius:99px;background:rgba(125,211,252,.14);overflow:hidden;margin-bottom:7px}
+  .breath .fill{
+    height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--ice-3),var(--ice));
+    box-shadow:0 0 12px var(--glow);
+    transition:width 2.2s var(--ease) .4s;
+  }
+  .breath b{color:var(--ice);font-weight:500}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+  .quote{
+    border-left:2px solid rgba(125,211,252,.5);padding:4px 0 4px 22px;
+    font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.4vw,26px);
+    font-style:italic;color:#d8edf8;line-height:1.45;
+  }
+  .quote small{display:block;margin-top:12px;font-family:"JetBrains Mono",monospace;
+    font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .about-copy p{color:var(--muted);margin-bottom:16px}
+  .about-copy p strong{color:#dcf0fa;font-weight:500}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .fact{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    background:rgba(var(--card-rgb),.85);
+  }
+  .fact span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .fact b{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:500;color:var(--ice)}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:38px}
+  .skill-card{
+    border:1px solid var(--line);border-radius:16px;padding:22px;
+    background:rgba(var(--card-rgb),.86);
+    transition:transform .35s var(--ease),border-color .35s var(--ease);position:relative;overflow:hidden;
+  }
+  .skill-card::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:.4s;
+    background:radial-gradient(300px 140px at 20% 0%,rgba(var(--ice-rgb),.12),transparent 70%);
+  }
+  .skill-card:hover{transform:translateY(-4px);border-color:rgba(var(--ice-rgb),.32)}
+  .skill-card:hover::before{opacity:1}
+  .skill-card h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);
+    margin-bottom:14px;font-weight:500;font-family:"JetBrains Mono",monospace}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+  .chip{
+    font-size:12px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);
+    color:#cfe6f2;background:rgba(255,255,255,.02);transition:.25s;
+  }
+  .chip:hover{border-color:rgba(125,211,252,.45);color:#fff;background:rgba(125,211,252,.08)}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:38px}
+  @media (max-width:720px){.projects{grid-template-columns:1fr}}
+  .project{
+    position:relative;border:1px solid var(--line);border-radius:18px;padding:26px;
+    background:linear-gradient(160deg,rgba(var(--card-rgb),.92),rgba(var(--bg-0-rgb),.88));
+    overflow:hidden;transition:.4s var(--ease);display:flex;flex-direction:column;gap:14px;
+  }
+  .project::after{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(var(--ice-rgb),.5),transparent 40%,transparent 60%,rgba(var(--ice-rgb),.25));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.4s;
+  }
+  .project:hover{transform:translateY(-6px)}
+  .project:hover::after{opacity:1}
+  .project .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .project h3{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;line-height:1.2}
+  .project .year{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);
+    letter-spacing:.14em;white-space:nowrap;padding-top:5px}
+  .project p{color:var(--muted);font-size:13.5px;flex:1}
+  .project .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .project .stack span{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ice-2);
+    border:1px solid rgba(125,211,252,.2);border-radius:6px;padding:3px 8px;background:rgba(125,211,252,.05)}
+  .project .link{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ice);
+    letter-spacing:.03em;transition:gap .25s;align-self:flex-start}
+  .project .link:hover{gap:11px}
+  .project .link svg{width:14px;height:14px;flex-shrink:0}
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    border:1px solid var(--line);border-radius:22px;padding:clamp(30px,5vw,58px);
+    background:
+      radial-gradient(600px 300px at 80% 0%,rgba(var(--ice-rgb),.12),transparent 70%),
+      linear-gradient(160deg,rgba(var(--card-rgb),.92),rgba(var(--bg-0-rgb),.9));
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .contact-box::before{
+    content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(150,220,245,.12);
+    border-radius:50%;top:-140px;right:-80px;animation:ring 24s linear infinite;
+  }
+  .contact-box h2{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4.4vw,46px);
+    font-weight:600;line-height:1.15;margin-bottom:12px}
+  .contact-box p{color:var(--muted);max-width:52ch;margin:0 auto 30px}
+  .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+  .social{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;
+    border:1px solid var(--line);font-size:13px;color:#d6eaf5;transition:.3s var(--ease);
+    background:rgba(255,255,255,.02);
+  }
+  .social:hover{border-color:rgba(125,211,252,.45);background:rgba(125,211,252,.08);transform:translateY(-2px)}
+  .social svg{width:16px;height:16px;opacity:.85}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:11.5px;color:#6c8397;letter-spacing:.03em}
+  .foot .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;translate:0 18px;transition:opacity .38s var(--ease),translate .38s var(--ease)}
+  .reveal.in{opacity:1;translate:none}
+  .reveal.d1{transition-delay:.04s}
+  .reveal.d2{transition-delay:.08s}
+  .reveal.d3{transition-delay:.12s}
+
+  /* ---------- theme toggle ---------- */
+  .theme-toggle{
+    border:1px solid rgba(var(--ice-rgb),.35);border-radius:999px;padding:8px 16px;
+    background:transparent;color:var(--ice);font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease);
+  }
+  .theme-toggle:hover{background:rgba(var(--ice-rgb),.12);box-shadow:0 0 24px rgba(var(--ice-rgb),.18)}
+
+  /* ---------- github stats ---------- */
+  .gh-stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+  .gh-stats img{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 16px;max-width:100%}
+
+  /* ---------- terminal ---------- */
+  .terminal-box{margin-top:56px;border:1px solid var(--line);border-radius:16px;
+    background:rgba(var(--bg-0-rgb),.88);overflow:hidden;font-family:"JetBrains Mono",monospace;}
+  .terminal-box.minimized .term-body{display:none}
+  .term-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px 16px;border-bottom:1px solid var(--line);font-size:10.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .term-min{background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);
+    width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1;transition:.2s;}
+  .term-min:hover{border-color:rgba(var(--ice-rgb),.45);color:var(--ice)}
+  .term-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+    padding:16px 18px;height:210px;overflow-y:auto;color:var(--text);font-size:12.5px;line-height:1.85;}
+  .term-line{white-space:pre-wrap;word-break:break-word}
+  .term-line.cmd{color:var(--ice)}
+  .term-line.err{color:#ff8b8b}
+  .term-input-line{display:flex;align-items:center;gap:6px;margin-top:4px}
+  .term-prompt{color:var(--ice);font-weight:500;white-space:nowrap}
+  .term-path{color:var(--muted);white-space:nowrap}
+  .term-input{
+    flex:1;min-width:0;background:transparent;border:0;outline:0;
+    color:var(--text);font:inherit;caret-color:var(--ice);
+  }
+  .term-input::placeholder{color:var(--muted);opacity:.55}
+
+  /* ---------- sound toggle ---------- */
+  .sound-toggle{
+    border:1px solid rgba(var(--ice-rgb),.35);border-radius:999px;padding:8px 14px;
+    background:transparent;color:var(--ice);font-family:"JetBrains Mono",monospace;font-size:13px;
+    cursor:pointer;transition:.3s var(--ease);line-height:1;
+  }
+  .sound-toggle:hover{background:rgba(var(--ice-rgb),.12);box-shadow:0 0 24px rgba(var(--ice-rgb),.18)}
+  .sound-toggle[aria-pressed="false"]{opacity:.6}
+
+  /* ---------- social button & detail modal ---------- */
+  button.social{cursor:pointer;font-family:inherit}
+  .project button.link{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+  dialog.modal{
+    margin:auto;max-width:620px;width:calc(100% - 32px);padding:28px;border-radius:20px;
+    border:1px solid var(--line);background:var(--bg-1);color:var(--text);
+    box-shadow:0 24px 70px rgba(0,0,0,.65);
+  }
+  dialog.modal::backdrop{background:rgba(2,6,12,.75)}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .modal-head h3{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;line-height:1.15;color:var(--ice)}
+  .modal-close{
+    background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);
+    width:32px;height:32px;cursor:pointer;font-size:16px;flex-shrink:0;
+  }
+  .modal-close:hover{border-color:rgba(var(--ice-rgb),.5);color:var(--text)}
+  .modal-tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice-2);margin-bottom:10px}
+  .modal-body{color:var(--muted);font-size:14.5px;line-height:1.75}
+  .modal-body p+p{margin-top:12px}
+  .modal-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .modal-stack span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ice-2);
+    border:1px solid rgba(var(--ice-rgb),.25);border-radius:6px;padding:3px 9px;background:rgba(var(--ice-rgb),.06)}
+
+  @media print{
+    header,.bg-layers,#snow,.art,.terminal-box,.actions,.gh-stats,.nav-cta,.burger,dialog{display:none !important}
+    body{background:#fff;color:#111;font-size:11pt}
+    section{padding:18pt 0}
+    .reveal{opacity:1 !important;translate:none !important}
+    .project,.skill-card,.fact,.contact-box{background:#fff !important;border:1px solid #ccc !important;color:#111 !important}
+    .lead,.project p,.about-copy p,.contact-box p{color:#333 !important}
+    h1 .frost{color:#111 !important;-webkit-text-fill-color:#111}
+  }
+
+  @media (max-width:720px){
+    .nav-links .theme-toggle{width:100%;border:1px solid var(--line);border-radius:10px;
+      background:transparent;justify-content:center;margin-top:8px;}
+    .nav-links .sound-toggle{width:100%;justify-content:center;margin-top:8px;}
+    .term-body{height:170px;padding:12px 14px;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:44px}
+    .art{min-height:520px;order:-1}
+    .rings{width:320px;height:320px}
+    .fan-wrap{width:min(320px,44vh,74vw)}
+    section{padding:74px 0}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:74px;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(6,12,20,.97);border-bottom:1px solid var(--line);
+      padding:8px 24px 20px;transform:translateY(-12px);opacity:0;pointer-events:none;
+      visibility:hidden;
+      transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s;
+    }
+    .nav-links.open{
+      transform:none;opacity:1;pointer-events:auto;visibility:visible;
+      transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s;
+    }
+    .nav-links a{padding:13px 0;width:100%;border-bottom:1px solid rgba(160,214,240,.07);font-size:14px}
+    .nav-links a::after{display:none}
+    .nav-cta{display:none}
+    .burger{display:block}
+    .mini-stats{gap:20px}
+    .facts{grid-template-columns:1fr}
+    .wrap{width:calc(100% - 36px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<noscript><style>.reveal{opacity:1;translate:none}</style></noscript>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<div class="bg-layers" aria-hidden="true">
+  <div class="mist m1"></div>
+  <div class="mist m2"></div>
+  <div class="mist m3"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Beranda Al Kauri">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9f7ff"/><stop offset="1" stop-color="#67c6ea"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 8c-1.2 0-2.2 1-2.2 2.2v43.6c0 1.2 1 2.2 2.2 2.2s2.2-1 2.2-2.2V10.2C34.2 9 33.2 8 32 8z" fill="url(#brandGrad)"/>
+        <path d="M12 38c9-11 31-13 40-4-11-2-29 0-40 4z" fill="url(#brandGrad)" opacity=".85"/>
+        <path d="M52 38c-9-11-31-13-40-4 11-2 29 0 40 4z" fill="url(#brandGrad)" opacity=".45"/>
+      </svg>
+      <span>Al Kauri<small>Portfolio</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#home" class="active" aria-current="page">Beranda</a>
+      <a href="#about">Tentang</a>
+      <a href="#skills">Keahlian</a>
+      <a href="#projects">Project</a>
+      <a href="#research">Riset</a>
+      <a href="#contact">Kontak</a>
+      <a class="nav-cta" href="https://github.com/alkauri" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema Glacio/Fusion">
+        <span id="themeToggleLabel">Fusion</span>
+      </button>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Nonaktifkan efek suara" aria-pressed="true">
+        <span id="soundToggleLabel">🔊</span>
+      </button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-tag reveal"><i class="dot"></i>Glacio · Support Main</span>
+        <h1 class="reveal d1">Al <span class="frost">Kauri</span></h1>
+        <p class="hero-sub reveal d1">Informatics Student — Computer Vision Enthusiast</p>
+        <p class="hero-desc reveal d2">
+          Mahasiswa Informatika Universitas Bengkulu yang senang membangun hal-hal yang
+          <strong>berguna, rapi, dan bisa dipakai</strong>. Sedang mendalami pengolahan citra digital,
+          computer vision, dan eksperimen <strong>AI agentic</strong> untuk mempercepat pekerjaan nyata.
+        </p>
+        <div class="actions reveal d3">
+          <a class="btn btn-primary" href="#projects">
+            Lihat Project
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
+          <button class="btn btn-ghost" id="printCvBtn" type="button">Simpan CV (PDF)</button>
+        </div>
+        <div class="mini-stats reveal d3">
+          <div><b>30+</b><span>Repository</span></div>
+          <div><b>CV</b><span>Fokus Riset</span></div>
+          <div><b>UB</b><span>Informatika</span></div>
+        </div>
+      </div>
+
+      <div class="art reveal d2" id="art">
+        <div class="art-glow" aria-hidden="true"></div>
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <svg class="fan-bg" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="fanGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#0a2233"/>
+              <stop offset=".32" stop-color="#12536f"/>
+              <stop offset=".68" stop-color="#3f9fc6"/>
+              <stop offset=".9" stop-color="#a7e6fb"/>
+              <stop offset="1" stop-color="#eafcff"/>
+            </linearGradient>
+            <linearGradient id="fanPane" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity=".16"/>
+            </linearGradient>
+            <radialGradient id="fanGlow" cx="50%" cy="60%" r="50%">
+              <stop offset="0" stop-color="#bfefff" stop-opacity=".55"/>
+              <stop offset=".55" stop-color="#4aa8d0" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#4aa8d0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="200" cy="205" r="150" fill="url(#fanGlow)"/>
+
+          <g>
+            <path d="M200 250 L55.7 185.7 A158 158 0 0 1 344.3 185.7 Z" fill="url(#fanGrad)"/>
+            <path d="M200 250 L72.2 157.1 A158 158 0 0 1 94.3 132.6 Z" fill="url(#fanPane)"/>
+            <path d="M200 250 L151.2 99.7 A158 158 0 0 1 183.5 92.9 Z" fill="url(#fanPane)"/>
+            <path d="M200 250 L216.5 92.9 A158 158 0 0 1 248.8 99.7 Z" fill="url(#fanPane)"/>
+            <path d="M200 250 L305.7 132.6 A158 158 0 0 1 327.8 157.1 Z" fill="url(#fanPane)"/>
+            <g stroke="rgba(225,250,255,.32)" stroke-width=".9" stroke-linecap="round">
+              <line x1="200" y1="250" x2="55.7" y2="185.7"/>
+              <line x1="200" y1="250" x2="72.2" y2="157.1"/>
+              <line x1="200" y1="250" x2="94.3" y2="132.6"/>
+              <line x1="200" y1="250" x2="121.0" y2="113.2"/>
+              <line x1="200" y1="250" x2="151.2" y2="99.7"/>
+              <line x1="200" y1="250" x2="183.5" y2="92.9"/>
+              <line x1="200" y1="250" x2="216.5" y2="92.9"/>
+              <line x1="200" y1="250" x2="248.8" y2="99.7"/>
+              <line x1="200" y1="250" x2="279.0" y2="113.2"/>
+              <line x1="200" y1="250" x2="305.7" y2="132.6"/>
+              <line x1="200" y1="250" x2="327.8" y2="157.1"/>
+              <line x1="200" y1="250" x2="344.3" y2="185.7"/>
+            </g>
+            <path d="M55.7 185.7 A158 158 0 0 1 344.3 185.7" fill="none" stroke="rgba(235,252,255,.7)" stroke-width="1.6"/>
+            <path d="M105.1 144.5 A142 142 0 0 1 294.9 144.5" fill="none" stroke="rgba(220,248,255,.18)" stroke-width="1"/>
+          </g>
+        </svg>
+
+        <div class="fan-wrap" id="fanWrap">
+          <div class="portrait">
+            <span class="pedestal" aria-hidden="true"></span>
+            <img src="assets/suisui.webp"
+                 alt="Suisui, resonator 5★ Glacio dengan senjata Rectifier dari Wuthering Waves"
+                 width="720" height="1090" decoding="async">
+            <span class="heart" title="Istri sah" aria-label="Istri sah">♥ istri sah</span>
+          </div>
+
+          <div class="portrait-info">
+            <span class="p-name">Suisui</span>
+            <span class="p-role">5★ <em>Glacio</em> · Rectifier</span>
+            <div class="breath" aria-hidden="true">
+              <div class="bar"><div class="fill" id="breathFill"></div></div>
+              <b>Water Cloud Breath</b> · 120 / 120
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal">Tentang</p>
+      <h2 class="title reveal d1">Tenang di permukaan,<br>tajam di dalam.</h2>
+
+      <div class="about-grid" style="margin-top:40px">
+        <div class="reveal d1">
+          <blockquote class="quote">
+            “Mist parting the clouds.”
+            <small>— Suisui, Wuthering Waves</small>
+          </blockquote>
+          <p class="lead" style="margin-top:22px">
+            Seperti kabut yang perlahan membuka jalan, saya percaya masalah rumit
+            paling baik diselesaikan dengan cara yang tenang, terstruktur, dan bertahap.
+          </p>
+        </div>
+
+        <div class="about-copy reveal d2">
+          <p>
+            Saya <strong>Al Kauri</strong>, mahasiswa Informatika di Universitas Bengkulu.
+            Perjalanan saya dimulai dari rasa penasaran terhadap cara komputer “melihat” —
+            dari situ saya jatuh ke <strong>pengolahan citra digital</strong> dan
+            <strong>computer vision</strong>.
+          </p>
+          <p>
+            Saat ini saya sedang menyiapkan proposal skripsi di bidang tersebut, sambil
+            terus membangun project web dan bereksperimen dengan <strong>AI agentic</strong>
+            untuk membuat alur kerja pengembangan jadi lebih efisien.
+          </p>
+          <div class="facts">
+            <div class="fact"><span>Kampus</span><b>Universitas Bengkulu</b></div>
+            <div class="fact"><span>Semester</span><b>7 · Informatika</b></div>
+            <div class="fact"><span>Fokus</span><b>Computer Vision</b></div>
+            <div class="fact"><span>Lokasi</span><b>Bengkulu, ID</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow reveal">Keahlian</p>
+      <h2 class="title reveal d1">Perangkat yang saya pakai.</h2>
+      <p class="lead reveal d1">Kombinasi bahasa, framework, dan tools yang saya gunakan untuk membangun project nyata.</p>
+
+      <div class="skill-groups">
+        <div class="skill-card reveal">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">JavaScript</span>
+            <span class="chip">TypeScript</span><span class="chip">PHP</span>
+            <span class="chip">Java</span><span class="chip">C++</span>
+            <span class="chip">HTML</span><span class="chip">CSS</span>
+          </div>
+        </div>
+        <div class="skill-card reveal d1">
+          <h3>Web &amp; Backend</h3>
+          <div class="chips">
+            <span class="chip">Laravel</span><span class="chip">Filament</span>
+            <span class="chip">ElysiaJS</span><span class="chip">Bun</span>
+            <span class="chip">Bootstrap</span><span class="chip">MySQL</span>
+            <span class="chip">Drizzle ORM</span>
+          </div>
+        </div>
+        <div class="skill-card reveal d2">
+          <h3>Data &amp; Vision</h3>
+          <div class="chips">
+            <span class="chip">OpenCV</span><span class="chip">NumPy</span>
+            <span class="chip">scikit-image</span><span class="chip">PyTorch</span>
+            <span class="chip">Pandas</span><span class="chip">Matplotlib</span>
+          </div>
+        </div>
+        <div class="skill-card reveal d3">
+          <h3>Tools</h3>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span>
+            <span class="chip">VS Code</span><span class="chip">Docker</span>
+            <span class="chip">Figma</span><span class="chip">OpenCode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow reveal">Project</p>
+      <h2 class="title reveal d1">Beberapa hal yang sudah saya bangun.</h2>
+
+      <div class="projects">
+        <article class="project reveal">
+          <div class="top">
+            <h3>Sentimen Analysis of Campus Service</h3>
+            <span class="year">PYTHON</span>
+          </div>
+          <p>Analisis sentimen layanan kampus menggunakan Python — mengolah teks opini menjadi insight yang bisa dibaca.</p>
+          <div class="stack"><span>Python</span><span>NLP</span><span>Data</span></div>
+          <a class="link" href="https://github.com/alkauri/sentimen-analysis-of-campus-service" target="_blank" rel="noopener">
+            Lihat repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+
+        <article class="project reveal d1">
+          <div class="top">
+            <h3>E-SPPD KPU Bengkulu</h3>
+            <span class="year">LARAVEL</span>
+          </div>
+          <p>Sistem perjalanan dinas berbasis Laravel + Filament dengan alur pengajuan, persetujuan, dan pelaporan.</p>
+          <div class="stack"><span>Laravel</span><span>Filament</span><span>PHP</span><span>MySQL</span></div>
+          <a class="link" href="https://github.com/alkauri/e-sppd-kpu" target="_blank" rel="noopener">
+            Lihat repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+
+        <article class="project reveal d2">
+          <div class="top">
+            <h3>Belajar Vibe Coding</h3>
+            <span class="year">BUN</span>
+          </div>
+          <p>REST API autentikasi (register, login, session, logout) dengan Bun + ElysiaJS + Drizzle, lengkap dengan unit test.</p>
+          <div class="stack"><span>TypeScript</span><span>Bun</span><span>ElysiaJS</span><span>Drizzle</span></div>
+          <a class="link" href="https://github.com/alkauri/belajar-vibe-coding" target="_blank" rel="noopener">
+            Lihat repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+
+        <article class="project reveal d3">
+          <div class="top">
+            <h3>Vision Pipeline — Proposal Skripsi</h3>
+            <span class="year">CV · WIP</span>
+          </div>
+          <p>Pipeline pengolahan citra dan klasifikasi berbasis PyTorch + OpenCV untuk kebutuhan riset skripsi Informatika.</p>
+          <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span><span>scikit-image</span></div>
+          <button class="link" type="button" data-detail="cv-pipeline">
+            Lihat ringkasan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+      </div>
+
+      <div class="gh-stats reveal">
+        <img src="https://github-readme-stats.vercel.app/api?username=alkauri&show_icons=true&theme=transparent&title_color=7dd3fc&icon_color=7dd3fc&text_color=93aec2" alt="GitHub stats Al Kauri" loading="lazy" />
+        <img src="https://github-readme-stats.vercel.app/api?username=alkauri&show_icons=true&langs=true&theme=transparent&title_color=7dd3fc&icon_color=7dd3fc&text_color=93aec2" alt="GitHub top languages Al Kauri" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section id="research">
+    <div class="wrap">
+      <p class="eyebrow reveal">Riset &amp; Tulisan</p>
+      <h2 class="title reveal d1">Catatan riset — Computer Vision.</h2>
+      <p class="lead reveal d1">Dokumentasi mini eksperimen dari proposal skripsi...</p>
+
+      <div class="projects">
+        <article class="project reveal">
+          <div class="top">
+            <h3>Pengenalan Vision Pipeline</h3>
+            <span class="year">CV</span>
+          </div>
+          <p>Merangkai pipeline dasar computer vision untuk proposal skripsi: preprocessing citra, ekstraksi fitur, pelatihan dasar dengan PyTorch, dan evaluasi metrik. Ini adalah bab pembuka dari eksperimen riset.</p>
+          <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span></div>
+          <button class="link" type="button" data-detail="cv-pipeline">
+            Baca catatan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+
+        <article class="project reveal d1">
+          <div class="top">
+            <h3>AI Agentic untuk Manajemen Eksperimen</h3>
+            <span class="year">AI</span>
+          </div>
+          <p>Menerapkan workflow agen AI pada pengelolaan eksperimen riset: auto-logging, eksperimen grid, dan dokumentasi iteratif untuk mempercepat validasi hipotesis.</p>
+          <div class="stack"><span>Python</span><span>AI Agent</span><span>Jupyter</span></div>
+          <button class="link" type="button" data-detail="ai-agentic">
+            Baca catatan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <p class="eyebrow" style="justify-content:center">Kontak</p>
+        <h2>Mari membangun sesuatu<br>yang berarti.</h2>
+        <p>
+          Terbuka untuk diskusi seputar computer vision, pengembangan web,
+          atau kolaborasi project. Kabut sudah terbuka — silakan sapa.
+        </p>
+        <div class="socials">
+          <a class="social" href="https://github.com/alkauri" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .29.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="social" href="https://linkedin.com/in/alkauri" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg>
+            LinkedIn
+          </a>
+          <a class="social" href="mailto:alkauri44@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+          <button class="social" id="copyEmailBtn" type="button" data-email="alkauri44@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Salin Email</span>
+          </button>
+          <a class="social" href="https://instagram.com/alkauri_07" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="terminal-box reveal" id="terminalBox" aria-label="Resonance Echo Terminal">
+        <div class="term-head">
+          <span>Resonance Echo · bash · session aktif</span>
+          <button class="term-min" id="termMin" type="button" aria-label="Minimalkan terminal">–</button>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="term-line" id="termLog">Coba perintah <b>help</b> — sistem resonance menyala.</div>
+          <div class="term-line term-input-line">
+            <span class="term-prompt">alkauri@glacio</span><span class="term-path">:~$</span>
+            <input class="term-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help / skills / waifu / contact / clear" aria-label="Masukkan perintah terminal" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="detailModal" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <div>
+      <div class="modal-tag" id="modalTag"></div>
+      <h3 id="modalTitle"></h3>
+    </div>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Tutup dialog">×</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-stack" id="modalStack"></div>
+</dialog>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Al Kauri. Dibangun dengan tenang, seperti kabut yang membuka jalan.</span>
+    <span class="mono">GLACIO · SUISUI INSPIRED</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- header state ---------- */
+  const header = document.getElementById("header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById("burger");
+  const navLinks = document.getElementById("navLinks");
+  const closeMenu = () => {
+    burger.classList.remove("open");
+    navLinks.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Buka menu");
+  };
+  burger.addEventListener("click", () => {
+    const open = !navLinks.classList.contains("open");
+    burger.classList.toggle("open", open);
+    navLinks.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      closeMenu();
+      burger.focus();
+    }
+  });
+  const mqMobile = window.matchMedia("(max-width: 720px)");
+  const onMq = () => { if (!mqMobile.matches) closeMenu(); };
+  if (mqMobile.addEventListener) mqMobile.addEventListener("change", onMq);
+  else mqMobile.addListener(onMq);
+
+  /* ---------- reveal on scroll ---------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.04, rootMargin: "0px 0px -2% 0px" });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add("in"));
+  }
+
+  /* ---------- active nav link ---------- */
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const linkFor = id => navLinks.querySelector('a[href="#' + id + '"]');
+  const setActive = id => {
+    navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
+    });
+    const link = linkFor(id);
+    if (link) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+  };
+  if ("IntersectionObserver" in window) {
+    const navIo = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(s => navIo.observe(s));
+  }
+
+  /* ---------- theme toggle ---------- */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeToggleLabel");
+  let isFusion = false;
+  const applyTheme = (t) => {
+    isFusion = (t === "fusion");
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    if (themeLabel) themeLabel.textContent = isFusion ? "Glacio" : "Fusion";
+  };
+  const initialTheme = (() => {
+    try { const t = localStorage.getItem("theme"); if (t === "fusion" || t === "glacio") return t; } catch (e) {}
+    return "glacio";
+  })();
+  applyTheme(initialTheme);
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      applyTheme(isFusion ? "glacio" : "fusion");
+    });
+  }
+
+  /* ---------- github stats fallback ---------- */
+  document.querySelectorAll(".gh-stats img").forEach(img => {
+    img.addEventListener("error", () => { img.style.display = "none"; });
+  });
+
+  /* ---------- sound (single AudioContext + persisted) ---------- */
+  const soundToggle = document.getElementById("soundToggle");
+  const soundLabel = document.getElementById("soundToggleLabel");
+  let soundOn = (() => {
+    try { return localStorage.getItem("sound") !== "off"; } catch (e) { return true; }
+  })();
+  let actx = null;
+  const syncSoundUI = () => {
+    if (soundLabel) soundLabel.textContent = soundOn ? "🔊" : "🔇";
+    if (soundToggle) {
+      soundToggle.setAttribute("aria-pressed", String(soundOn));
+      soundToggle.setAttribute("aria-label", soundOn ? "Nonaktifkan efek suara" : "Aktifkan efek suara");
+    }
+  };
+  syncSoundUI();
+  const playBlip = () => {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, actx.currentTime);
+      gain.gain.setValueAtTime(0.035, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.11);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(); osc.stop(actx.currentTime + 0.12);
+      osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  };
+  if (soundToggle) {
+    soundToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      try { localStorage.setItem("sound", soundOn ? "on" : "off"); } catch (err) {}
+      syncSoundUI();
+      if (soundOn) playBlip();
+    });
+  }
+  document.querySelectorAll("a, button").forEach(el => {
+    if (el === soundToggle) return;
+    el.addEventListener("click", playBlip);
+  });
+
+  /* ---------- resonance echo terminal ---------- */
+  const termBox = document.getElementById("terminalBox");
+  const termMin = document.getElementById("termMin");
+  const termInput = document.getElementById("termInput");
+  const termLog = document.getElementById("termLog");
+  const termBody = document.getElementById("termBody");
+  const termHistory = [];
+  let termHistIdx = 0;
+  const termCommands = {
+    help: () => [
+      "RESONANCE_OS v1.0 - DAFTAR PROTOKOL:",
+      "  help      tampilkan protokol tersedia",
+      "  skills    muat matriks keahlian",
+      "  waifu     panggil Suisui (Glacio)",
+      "  contact   buka saluran koneksi",
+      "  clear     bersihkan terminal",
+    ],
+    skills: () => [
+      "SKILL MATRIX:",
+      "  [██████████] Python        - NLP, computer vision, deep learning",
+      "  [██████████] JavaScript/TS - web development, AI agentic",
+      "  [████████+++] PHP/Laravel   - backend & sistem",
+      "  [████████+++] OpenCV / PyTorch - computer vision",
+    ],
+    waifu: () => [
+      "SUISUI TERSEMBARKAN...",
+      "  Water Cloud Breath - 120/120",
+      "  Resonance frequency stable. ♥",
+    ],
+    contact: () => [
+      "SALURAN KONEKSI:",
+      "  GitHub:   github.com/alkauri",
+      "  Email:    alkauri44@gmail.com",
+      "  LinkedIn: linkedin.com/in/alkauri",
+    ],
+  };
+  const termPrint = (lines, cls) => {
+    const frag = document.createDocumentFragment();
+    lines.forEach(text => {
+      const div = document.createElement("div");
+      div.className = cls ? "term-line " + cls : "term-line";
+      div.textContent = text;
+      frag.appendChild(div);
+    });
+    termLog.appendChild(frag);
+    if (termBody) termBody.scrollTop = termBody.scrollHeight;
+  };
+  const termRun = (raw) => {
+    const trimmed = raw.trim();
+    const cmd = trimmed.toLowerCase();
+    if (!cmd) return;
+    termPrint(["> " + trimmed], "cmd");
+    if (cmd === "clear") { termLog.textContent = ""; return; }
+    const fn = termCommands[cmd];
+    if (!fn) { termPrint(["unknown protocol: '" + trimmed + "' - ketik 'help'"], "err"); return; }
+    termPrint(fn());
+  };
+  if (termMin && termBox) {
+    termMin.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const minimized = termBox.classList.toggle("minimized");
+      termMin.textContent = minimized ? "+" : "–";
+      termMin.setAttribute("aria-label", minimized ? "Perbesar terminal" : "Minimalkan terminal");
+    });
+  }
+  if (termInput) {
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const val = termInput.value;
+        termRun(val);
+        if (val.trim()) termHistory.push(val.trim());
+        termHistIdx = termHistory.length;
+        termInput.value = "";
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (termHistory.length && termHistIdx > 0) {
+          termHistIdx -= 1;
+          termInput.value = termHistory[termHistIdx];
+        }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (termHistIdx < termHistory.length - 1) {
+          termHistIdx += 1;
+          termInput.value = termHistory[termHistIdx];
+        } else {
+          termHistIdx = termHistory.length;
+          termInput.value = "";
+        }
+      }
+    });
+  }
+  if (termBox && termInput) {
+    termBox.addEventListener("click", () => {
+      if (!termBox.classList.contains("minimized")) termInput.focus();
+    });
+    termInput.addEventListener("focus", () => { if (termBody) termBody.scrollTop = termBody.scrollHeight; });
+  }
+
+  /* ---------- copy email & print CV ---------- */
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) {
+    const labelSpan = copyBtn.querySelector("span");
+    let copyTimer = null;
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email") || "alkauri44@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        if (labelSpan) labelSpan.textContent = "Tersalin ✓";
+      } catch (e) {
+        if (labelSpan) labelSpan.textContent = email;
+      }
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { if (labelSpan) labelSpan.textContent = "Salin Email"; }, 2200);
+    });
+  }
+  const printCvBtn = document.getElementById("printCvBtn");
+  if (printCvBtn) printCvBtn.addEventListener("click", () => window.print());
+
+  /* ---------- detail modal ---------- */
+  const modal = document.getElementById("detailModal");
+  const modalTag = document.getElementById("modalTag");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const modalStack = document.getElementById("modalStack");
+  const modalClose = document.getElementById("modalClose");
+  const detailData = {
+    "cv-pipeline": {
+      tag: "Computer Vision · Skripsi",
+      title: "Pengenalan Vision Pipeline",
+      paragraphs: [
+        "Eksperimen ini menyusun alur kerja end-to-end untuk pengolahan citra digital dan klasifikasi visual sebagai fondasi proposal skripsi.",
+        "Tahapan mencakup normalisasi & augmentasi citra dengan OpenCV/scikit-image, ekstraksi fitur dan pelatihan model di PyTorch, serta evaluasi metrik (accuracy, F1-score, confusion matrix) yang terdokumentasi per run."
+      ],
+      stack: ["Python", "OpenCV", "PyTorch", "scikit-image"]
+    },
+    "ai-agentic": {
+      tag: "AI Agentic · Workflow",
+      title: "AI Agentic untuk Manajemen Eksperimen",
+      paragraphs: [
+        "Mengotomasi pencatatan eksperimen riset agar tiap perubahan hyperparameter, preprocessing, dan hasil evaluasi langsung tercatat rapi.",
+        "Fokusnya menjaga iterasi tetap cepat tanpa kehilangan jejak reproduksibilitas antar percobaan."
+      ],
+      stack: ["Python", "AI Agent", "Jupyter"]
+    }
+  };
+  if (modal) {
+    document.querySelectorAll("[data-detail]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = detailData[btn.getAttribute("data-detail")];
+        if (!item) return;
+        modalTag.textContent = item.tag;
+        modalTitle.textContent = item.title;
+        modalBody.textContent = "";
+        item.paragraphs.forEach(text => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          modalBody.appendChild(p);
+        });
+        modalStack.textContent = "";
+        item.stack.forEach(s => {
+          const span = document.createElement("span");
+          span.textContent = s;
+          modalStack.appendChild(span);
+        });
+        modal.showModal();
+      });
+    });
+    if (modalClose) modalClose.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+  }
+
+  /* ---------- breath meter ---------- */
+  requestAnimationFrame(() => {
+    const fill = document.getElementById("breathFill");
+    if (fill) fill.style.width = "100%";
+  });
+
+  /* ---------- fan parallax ---------- */
+  const art = document.getElementById("art");
+  const fanWrap = document.getElementById("fanWrap");
+  if (art && fanWrap && !reduce && window.matchMedia("(pointer: fine)").matches) {
+    let raf = null;
+    art.addEventListener("pointermove", e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = art.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        fanWrap.style.transform = "rotateY(" + (x * 16) + "deg) rotateX(" + (-y * 14) + "deg) translateZ(0)";
+        raf = null;
+      });
+    });
+    art.addEventListener("pointerleave", () => { fanWrap.style.transform = ""; });
+  }
+
+  /* ---------- frost particles ---------- */
+  const canvas = document.getElementById("snow");
+  if (canvas && !reduce) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, parts = [], dpr = 1;
+    let lastW = -1, lastH = -1;
+    const build = () => {
+      const count = Math.min(55, Math.floor(w / 26));
+      parts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: (Math.random() * 1.6 + 0.5) * dpr,
+        vy: (Math.random() * 0.25 + 0.08) * dpr,
+        vx: (Math.random() - 0.5) * 0.12 * dpr,
+        a: Math.random() * 0.45 + 0.12,
+        p: Math.random() * Math.PI * 2
+      }));
+    };
+    const resize = () => {
+      const nw = document.documentElement.clientWidth || innerWidth;
+      const nh = window.innerHeight;
+      dpr = 1; /* particles are decorative; render at CSS resolution to keep scroll compositing cheap */
+      const cw = Math.floor(nw * dpr), ch = Math.floor(nh * dpr);
+      if (cw === lastW && ch === lastH) return;
+      lastW = cw; lastH = ch;
+      w = canvas.width = cw;
+      h = canvas.height = ch;
+      canvas.style.width = nw + "px";
+      canvas.style.height = nh + "px";
+      build();
+    };
+    const draw = () => {
+      requestAnimationFrame(draw);
+      if (document.hidden || !w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of parts) {
+        s.p += 0.008;
+        s.x += s.vx + Math.sin(s.p) * 0.12 * dpr;
+        s.y += s.vy;
+        if (s.y - s.r > h) { s.y = -s.r; s.x = Math.random() * w; }
+        if (s.x < -10) s.x = w + 10; else if (s.x > w + 10) s.x = -10;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = (isFusion ? "rgba(255,190,190," : "rgba(200,240,255,") + s.a + ")";
+        ctx.fill();
+      }
+    };
+    let rt = null;
+    window.addEventListener("resize", () => {
+      if (rt) clearTimeout(rt);
+      rt = setTimeout(resize, 150);
+    }, { passive: true });
+    resize();
+    draw();
+  }
+
+  /* ---------- year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
