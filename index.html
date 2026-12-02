@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050a12" id="themeColorMeta">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="fusion"||t==="glacio"){document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="fusion"?"#140303":"#050a12");}}catch(e){}})();
+</script>
 <title>Al Kauri — Informatics Student & Computer Vision Enthusiast</title>
 <meta name="description" content="Portofolio Al Kauri, mahasiswa Informatika Universitas Bengkulu. Computer Vision, web development, dan eksperimen AI agentic.">
 <meta property="og:type" content="website">
@@ -12,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bff0ff'/%3E%3Cstop offset='1' stop-color='%2367c6ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23081220'/%3E%3Cpath d='M32 50c-1 0-2-1-2-2V20c0-1 1-2 2-2s2 1 2 2v28c0 1-1 2-2 2z' fill='url(%23g)'/%3E%3Cpath d='M14 40c8-10 28-12 36-4-10-2-26 0-36 4z' fill='url(%23g)' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/suisui.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -52,9 +57,6 @@
       <a class="nav-cta" href="https://github.com/alkauri" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema Glacio/Fusion">
         <span id="themeToggleLabel">Fusion</span>
-      </button>
-      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Nonaktifkan efek suara" aria-pressed="true">
-        <span id="soundToggleLabel">🔊</span>
       </button>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
@@ -260,8 +262,8 @@
       <div class="projects">
         <article class="project reveal">
           <div class="top">
-            <h3>Sentimen Analysis of Campus Service</h3>
-            <span class="year">PYTHON</span>
+            <h3>Analisis Sentimen Layanan Kampus</h3>
+            <span class="tag">PYTHON</span>
           </div>
           <p>Analisis sentimen layanan kampus menggunakan Python — mengolah teks opini menjadi insight yang bisa dibaca.</p>
           <div class="stack"><span>Python</span><span>NLP</span><span>Data</span></div>
@@ -274,7 +276,7 @@
         <article class="project reveal d1">
           <div class="top">
             <h3>E-SPPD KPU Bengkulu</h3>
-            <span class="year">LARAVEL</span>
+            <span class="tag">LARAVEL</span>
           </div>
           <p>Sistem perjalanan dinas berbasis Laravel + Filament dengan alur pengajuan, persetujuan, dan pelaporan.</p>
           <div class="stack"><span>Laravel</span><span>Filament</span><span>PHP</span><span>MySQL</span></div>
@@ -287,7 +289,7 @@
         <article class="project reveal d2">
           <div class="top">
             <h3>Belajar Vibe Coding</h3>
-            <span class="year">BUN</span>
+            <span class="tag">BUN</span>
           </div>
           <p>REST API autentikasi (register, login, session, logout) dengan Bun + ElysiaJS + Drizzle, lengkap dengan unit test.</p>
           <div class="stack"><span>TypeScript</span><span>Bun</span><span>ElysiaJS</span><span>Drizzle</span></div>
@@ -300,7 +302,7 @@
         <article class="project reveal d3">
           <div class="top">
             <h3>Vision Pipeline — Proposal Skripsi</h3>
-            <span class="year">CV · WIP</span>
+            <span class="tag">CV · WIP</span>
           </div>
           <p>Pipeline pengolahan citra dan klasifikasi berbasis PyTorch + OpenCV untuk kebutuhan riset skripsi Informatika.</p>
           <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span><span>scikit-image</span></div>
@@ -323,13 +325,13 @@
     <div class="wrap">
       <p class="eyebrow reveal">Riset &amp; Tulisan</p>
       <h2 class="title reveal d1">Catatan riset — Computer Vision.</h2>
-      <p class="lead reveal d1">Dokumentasi mini eksperimen dari proposal skripsi...</p>
+      <p class="lead reveal d1">Dokumentasi mini eksperimen dari proposal skripsi Computer Vision.</p>
 
       <div class="projects">
         <article class="project reveal">
           <div class="top">
             <h3>Pengenalan Vision Pipeline</h3>
-            <span class="year">CV</span>
+            <span class="tag">CV</span>
           </div>
           <p>Merangkai pipeline dasar computer vision untuk proposal skripsi: preprocessing citra, ekstraksi fitur, pelatihan dasar dengan PyTorch, dan evaluasi metrik. Ini adalah bab pembuka dari eksperimen riset.</p>
           <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span></div>
@@ -342,7 +344,7 @@
         <article class="project reveal d1">
           <div class="top">
             <h3>AI Agentic untuk Manajemen Eksperimen</h3>
-            <span class="year">AI</span>
+            <span class="tag">AI</span>
           </div>
           <p>Menerapkan workflow agen AI pada pengelolaan eksperimen riset: auto-logging, eksperimen grid, dan dokumentasi iteratif untuk mempercepat validasi hipotesis.</p>
           <div class="stack"><span>Python</span><span>AI Agent</span><span>Jupyter</span></div>
@@ -407,21 +409,28 @@
 </main>
 
 <dialog class="modal" id="detailModal" aria-labelledby="modalTitle">
-  <div class="modal-head">
-    <div>
-      <div class="modal-tag" id="modalTag"></div>
-      <h3 id="modalTitle"></h3>
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="modal-tag" id="modalTag"></div>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup dialog">×</button>
     </div>
-    <button class="modal-close" id="modalClose" type="button" aria-label="Tutup dialog">×</button>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-stack" id="modalStack"></div>
   </div>
-  <div class="modal-body" id="modalBody"></div>
-  <div class="modal-stack" id="modalStack"></div>
 </dialog>
 
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Al Kauri. Dibangun dengan tenang, seperti kabut yang membuka jalan.</span>
-    <span class="mono">GLACIO · SUISUI INSPIRED</span>
+    <div class="foot-right">
+      <span class="mono">GLACIO · SUISUI INSPIRED</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Aktifkan efek suara" aria-pressed="false" title="Efek suara klik">
+        <span id="soundToggleLabel">🔇</span>
+      </button>
+    </div>
   </div>
 </footer>
 

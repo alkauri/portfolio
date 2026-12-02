@@ -70,10 +70,12 @@
   /* ---------- theme toggle ---------- */
   const themeToggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeToggleLabel");
+  const themeColorMeta = document.getElementById("themeColorMeta");
   let isFusion = false;
   const applyTheme = (t) => {
     isFusion = (t === "fusion");
     document.documentElement.setAttribute("data-theme", t);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", isFusion ? "#140303" : "#050a12");
     try { localStorage.setItem("theme", t); } catch (e) {}
     if (themeLabel) themeLabel.textContent = isFusion ? "Glacio" : "Fusion";
   };
@@ -97,7 +99,7 @@
   const soundToggle = document.getElementById("soundToggle");
   const soundLabel = document.getElementById("soundToggleLabel");
   let soundOn = (() => {
-    try { return localStorage.getItem("sound") !== "off"; } catch (e) { return true; }
+    try { return localStorage.getItem("sound") === "on"; } catch (e) { return false; }
   })();
   let actx = null;
   const syncSoundUI = () => {
@@ -165,7 +167,7 @@
       "  [████████+++] OpenCV / PyTorch - computer vision",
     ],
     waifu: () => [
-      "SUISUI TERSEMBARKAN...",
+      "SUISUI TERPANGGIL...",
       "  Water Cloud Breath - 120/120",
       "  Resonance frequency stable. ♥",
     ],
