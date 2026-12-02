@@ -58,7 +58,7 @@
       a.removeAttribute("aria-current");
     });
     const link = linkFor(id);
-    if (link) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    if (link) { link.classList.add("active"); link.setAttribute("aria-current", "location"); }
   };
   if ("IntersectionObserver" in window) {
     const navIo = new IntersectionObserver(entries => {
@@ -184,13 +184,16 @@
       osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch (e) {} };
     } catch (e) {}
   };
+  const setSound = (on) => {
+    soundOn = Boolean(on);
+    try { localStorage.setItem("sound", soundOn ? "on" : "off"); } catch (err) {}
+    syncSoundUI();
+    if (soundOn) playBlip();
+  };
   if (soundToggle) {
     soundToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      soundOn = !soundOn;
-      try { localStorage.setItem("sound", soundOn ? "on" : "off"); } catch (err) {}
-      syncSoundUI();
-      if (soundOn) playBlip();
+      setSound(!soundOn);
     });
   }
   document.querySelectorAll("a, button").forEach(el => {
@@ -209,11 +212,20 @@
   const termCommands = {
     help: () => [
       "RESONANCE_OS v1.0 - DAFTAR PROTOKOL:",
-      "  help      tampilkan protokol tersedia",
-      "  skills    muat matriks keahlian",
-      "  waifu     panggil Suisui (Glacio)",
-      "  contact   buka saluran koneksi",
-      "  clear     bersihkan terminal",
+      "  help        tampilkan protokol tersedia",
+      "  about       ringkasan profil",
+      "  projects    daftar project aktif",
+      "  skills      muat matriks keahlian",
+      "  theme       ganti tema Glacio / Fusion",
+      "  sound       status atau 'sound on' / 'sound off'",
+      "  waifu       panggil Suisui (Glacio)",
+      "  contact     buka saluran koneksi",
+      "  clear       bersihkan terminal",
+    ],
+    about: () => ["Al Kauri - mahasiswa Informatika, Universitas Bengkulu."],
+    projects: () => [
+      "PROJECT:",
+      ...[...document.querySelectorAll("#projects .project h3")].map((h) => "  - " + h.textContent.trim()),
     ],
     skills: () => [
       "KEAHLIAN (BERDASARKAN REPO):",
@@ -221,6 +233,15 @@
       "  Data & Vision : Python, OpenCV, PyTorch, scikit-image",
       "  Pendukung     : MySQL, Git, GitHub, VS Code",
     ],
+    theme: () => {
+      applyTheme(isFusion ? "glacio" : "fusion");
+      return ["tema: " + (isFusion ? "fusion" : "glacio")];
+    },
+    sound: (args) => {
+      if (args[0] === "on") { setSound(true); return ["suara: on"]; }
+      if (args[0] === "off") { setSound(false); return ["suara: off"]; }
+      return ["suara: " + (soundOn ? "on" : "off") + " (gunakan 'sound on' atau 'sound off')"];
+    },
     waifu: () => [
       "SUISUI TERPANGGIL...",
       "  5★ Glacio · Rectifier",
@@ -247,19 +268,20 @@
   };
   const termRun = (raw) => {
     const trimmed = raw.trim();
-    const cmd = trimmed.toLowerCase();
-    if (!cmd) return;
+    if (!trimmed) return;
+    const [name, ...args] = trimmed.toLowerCase().split(/\s+/);
     termPrint(["> " + trimmed], "cmd");
-    if (cmd === "clear") { termLog.textContent = ""; return; }
-    const fn = termCommands[cmd];
+    if (name === "clear") { termLog.textContent = ""; return; }
+    const fn = termCommands[name];
     if (!fn) { termPrint(["unknown protocol: '" + trimmed + "' - ketik 'help'"], "err"); return; }
-    termPrint(fn());
+    termPrint(fn(args));
   };
   if (termMin && termBox) {
     termMin.addEventListener("click", (e) => {
       e.stopPropagation();
       const minimized = termBox.classList.toggle("minimized");
       termMin.textContent = minimized ? "+" : "–";
+      termMin.setAttribute("aria-expanded", String(!minimized));
       termMin.setAttribute("aria-label", minimized ? "Perbesar terminal" : "Minimalkan terminal");
     });
   }
@@ -390,12 +412,21 @@
     art.addEventListener("pointerleave", () => { fanWrap.style.transform = ""; });
   }
 
-  /* ---------- frost particles ---------- */
+  /* ---------- pause hero-only animations when off-screen ---------- */
+  const heroSection = document.getElementById("home");
+  if (heroSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      document.documentElement.classList.toggle("hero-off", !en.isIntersecting);
+    }).observe(heroSection);
+  }
+
+  /* ---------- frost particles (30fps + pause when tab hidden) ---------- */
   const canvas = document.getElementById("snow");
   if (canvas && !reduce) {
     const ctx = canvas.getContext("2d");
     let w = 0, h = 0, parts = [], dpr = 1;
     let lastW = -1, lastH = -1;
+    let rafId = 0, lastFrame = 0;
     const build = () => {
       const count = Math.min(55, Math.floor(w / 26));
       parts = Array.from({ length: count }, () => ({
@@ -421,9 +452,11 @@
       canvas.style.height = nh + "px";
       build();
     };
-    const draw = () => {
-      requestAnimationFrame(draw);
-      if (document.hidden || !w || !h) return;
+    const draw = (t) => {
+      if (document.hidden) { rafId = 0; return; }
+      rafId = requestAnimationFrame(draw);
+      if (!w || !h || (t - lastFrame) < 33) return;
+      lastFrame = t;
       ctx.clearRect(0, 0, w, h);
       for (const s of parts) {
         s.p += 0.008;
@@ -437,13 +470,21 @@
         ctx.fill();
       }
     };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      } else if (!rafId) {
+        lastFrame = 0;
+        rafId = requestAnimationFrame(draw);
+      }
+    });
     let rt = null;
     window.addEventListener("resize", () => {
       if (rt) clearTimeout(rt);
       rt = setTimeout(resize, 150);
     }, { passive: true });
     resize();
-    draw();
+    rafId = requestAnimationFrame(draw);
   }
 
   /* ---------- year ---------- */
