@@ -52,7 +52,6 @@
       <a href="#about">Tentang</a>
       <a href="#skills">Keahlian</a>
       <a href="#projects">Project</a>
-      <a href="#research">Riset</a>
       <a href="#contact">Kontak</a>
       <a class="nav-cta" href="https://github.com/alkauri" target="_blank" rel="noopener">GitHub ↗</a>
       <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Mode Fusion" title="Ganti tema">
@@ -83,11 +82,11 @@
             Lihat Project
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="assets/cv-alkauri.pdf" download hidden>Unduh CV</a>
+          <a class="btn btn-ghost" href="assets/cv-alkauri.pdf" download>Unduh CV</a>
           <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
         </div>
         <div class="mini-stats reveal d3">
-          <div><b data-gh="publicRepos">30</b><span>Repo publik</span></div>
+          <div><b data-gh="publicRepos">31</b><span>Repo publik</span></div>
           <div><b>4</b><span>Project</span></div>
           <div><b>Computer Vision</b><span>Proposal skripsi</span></div>
         </div>
@@ -166,33 +165,29 @@
       <h2 class="title reveal d1">Tenang di permukaan,<br>tajam di dalam.</h2>
 
       <div class="about-grid" style="margin-top:40px">
-        <div class="reveal d1">
-          <blockquote class="quote">
-            “Mist parting the clouds.”
-            <small>— Suisui, Wuthering Waves</small>
-          </blockquote>
-          <p class="lead" style="margin-top:22px">
-            Seperti kabut yang perlahan membuka jalan, saya percaya masalah rumit
-            paling baik diselesaikan dengan cara yang tenang, terstruktur, dan bertahap.
+        <div class="about-aside reveal d1">
+          <div class="monogram" aria-hidden="true">AK</div>
+          <p class="lead">
+            Masalah rumit paling baik diselesaikan dengan cara yang tenang, terstruktur, dan bertahap.
           </p>
         </div>
 
         <div class="about-copy reveal d2">
           <p>
             Saya <strong>Al Kauri</strong>, mahasiswa Informatika di Universitas Bengkulu.
-            Perjalanan saya dimulai dari rasa penasaran terhadap cara komputer “melihat” —
-            dari situ saya jatuh ke <strong>pengolahan citra digital</strong> dan
+            Ketertarikan saya bermula dari rasa penasaran tentang cara komputer “melihat”,
+            yang membawa saya ke <strong>pengolahan citra digital</strong> dan
             <strong>computer vision</strong>.
           </p>
           <p>
-            Saat ini saya sedang menyiapkan proposal skripsi di bidang tersebut, sambil
-            terus membangun project web dan bereksperimen dengan <strong>AI agentic</strong>
-            untuk membuat alur kerja pengembangan jadi lebih efisien.
+            Saat ini saya menyiapkan proposal skripsi di bidang tersebut sambil membangun
+            sistem web dan mencari <!-- TODO(owner): tujuan spesifik (magang/riset/kolaborasi) -->
+            kesempatan <strong>magang dan kolaborasi project</strong>.
           </p>
           <div class="facts">
             <div class="fact"><span>Kampus</span><b>Universitas Bengkulu</b></div>
-            <div class="fact"><span>Semester</span><b>7 · Informatika</b></div>
-            <div class="fact"><span>Fokus</span><b>Computer Vision</b></div>
+            <div class="fact"><span>Angkatan</span><b>TODO(owner) · Informatika</b></div>
+            <div class="fact"><span>Skripsi</span><b>Computer Vision (proposal)</b></div>
             <div class="fact"><span>Lokasi</span><b>Bengkulu, ID</b></div>
           </div>
         </div>
@@ -205,42 +200,36 @@
     <div class="wrap">
       <p class="eyebrow reveal">Keahlian</p>
       <h2 class="title reveal d1">Perangkat yang saya pakai.</h2>
-      <p class="lead reveal d1">Kombinasi bahasa, framework, dan tools yang saya gunakan untuk membangun project nyata.</p>
+      <p class="lead reveal d1">Dikelompokkan berdasarkan bukti penggunaan di repository dan project yang berjalan.</p>
 
       <div class="skill-groups">
         <div class="skill-card reveal">
-          <h3>Languages</h3>
+          <h3>Sehari-hari · Web &amp; Backend</h3>
           <div class="chips">
-            <span class="chip">Python</span><span class="chip">JavaScript</span>
-            <span class="chip">TypeScript</span><span class="chip">PHP</span>
-            <span class="chip">Java</span><span class="chip">C++</span>
-            <span class="chip">HTML</span><span class="chip">CSS</span>
+            <span class="chip">PHP</span><span class="chip">Laravel</span>
+            <span class="chip">Filament</span><span class="chip">TypeScript</span>
+            <span class="chip">Bun</span><span class="chip">ElysiaJS</span>
+            <span class="chip">Drizzle ORM</span><span class="chip">HTML</span>
+            <span class="chip">CSS</span><span class="chip">JavaScript</span>
           </div>
+          <p class="skill-proof">Dipakai di: <a href="#projects">E-SPPD KPU Bengkulu, Auth REST API</a></p>
         </div>
         <div class="skill-card reveal d1">
-          <h3>Web &amp; Backend</h3>
+          <h3>Sehari-hari · Data &amp; Vision</h3>
           <div class="chips">
-            <span class="chip">Laravel</span><span class="chip">Filament</span>
-            <span class="chip">ElysiaJS</span><span class="chip">Bun</span>
-            <span class="chip">Bootstrap</span><span class="chip">MySQL</span>
-            <span class="chip">Drizzle ORM</span>
+            <span class="chip">Python</span><span class="chip">OpenCV</span>
+            <span class="chip">PyTorch</span><span class="chip">scikit-image</span>
           </div>
+          <p class="skill-proof">Dipakai di: <a href="#projects">Analisis Sentimen, Vision Pipeline</a></p>
         </div>
         <div class="skill-card reveal d2">
-          <h3>Data &amp; Vision</h3>
+          <h3>Pendukung &amp; Perlu Konfirmasi</h3>
           <div class="chips">
-            <span class="chip">OpenCV</span><span class="chip">NumPy</span>
-            <span class="chip">scikit-image</span><span class="chip">PyTorch</span>
-            <span class="chip">Pandas</span><span class="chip">Matplotlib</span>
+            <span class="chip">MySQL</span><span class="chip">Git</span>
+            <span class="chip">GitHub</span><span class="chip">VS Code</span>
           </div>
-        </div>
-        <div class="skill-card reveal d3">
-          <h3>Tools</h3>
-          <div class="chips">
-            <span class="chip">Git</span><span class="chip">GitHub</span>
-            <span class="chip">VS Code</span><span class="chip">Docker</span>
-            <span class="chip">Figma</span><span class="chip">OpenCode</span>
-          </div>
+          <!-- TODO(owner): konfirmasi tier untuk Java, C++, Docker, Figma, Pandas yang belum ada di repo publik -->
+          <p class="skill-proof">Dipakai di: <a href="#projects">Alur kerja &amp; basis data project</a></p>
         </div>
       </div>
     </div>
@@ -249,103 +238,128 @@
   <!-- ================= PROJECTS ================= -->
   <section id="projects">
     <div class="wrap">
-      <p class="eyebrow reveal">Project</p>
+      <p class="eyebrow reveal">Project &amp; Riset</p>
       <h2 class="title reveal d1">Beberapa hal yang sudah saya bangun.</h2>
 
-      <div class="projects">
-        <article class="project reveal">
-          <div class="top">
-            <h3>Analisis Sentimen Layanan Kampus</h3>
-            <span class="tag">PYTHON</span>
-          </div>
-          <p>Analisis sentimen layanan kampus menggunakan Python — mengolah teks opini menjadi insight yang bisa dibaca.</p>
-          <div class="stack"><span>Python</span><span>NLP</span><span>Data</span></div>
-          <a class="link" href="https://github.com/alkauri/sentimen-analysis-of-campus-service" target="_blank" rel="noopener">
-            Lihat repository
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </article>
+      <div class="filters" role="group" aria-label="Filter project" hidden>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+        <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="chip" type="button" data-filter="cv" aria-pressed="false">Computer Vision</button>
+        <button class="chip" type="button" data-filter="data" aria-pressed="false">Data</button>
+      </div>
 
-        <article class="project reveal d1">
+      <div class="projects" data-filterable>
+        <article class="project featured reveal" data-cat="web">
+          <img class="thumb" src="assets/projects/e-sppd.webp" width="640" height="360" alt="Placeholder kategori Web untuk E-SPPD KPU Bengkulu" loading="lazy" decoding="async">
           <div class="top">
             <h3>E-SPPD KPU Bengkulu</h3>
-            <span class="tag">LARAVEL</span>
+            <span class="tag">Web · Laravel</span>
           </div>
-          <p>Sistem perjalanan dinas berbasis Laravel + Filament dengan alur pengajuan, persetujuan, dan pelaporan.</p>
+          <p class="outcome">Sistem perjalanan dinas berbasis Laravel dan Filament untuk alur pengajuan, persetujuan, dan pelaporan.</p>
+          <dl class="meta">
+            <div><dt>Peran</dt><dd>TODO(owner)</dd></div>
+            <div><dt>Tahun</dt><dd>2026</dd></div>
+          </dl>
           <div class="stack"><span>Laravel</span><span>Filament</span><span>PHP</span><span>MySQL</span></div>
-          <a class="link" href="https://github.com/alkauri/e-sppd-kpu" target="_blank" rel="noopener">
-            Lihat repository
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </article>
-
-        <article class="project reveal d2">
-          <div class="top">
-            <h3>Belajar Vibe Coding</h3>
-            <span class="tag">BUN</span>
+          <div class="links">
+            <a class="link" href="https://github.com/alkauri/e-sppd-kpu" target="_blank" rel="noopener">
+              Repo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <button class="link" type="button" data-detail="e-sppd">
+              Studi kasus
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
           </div>
-          <p>REST API autentikasi (register, login, session, logout) dengan Bun + ElysiaJS + Drizzle, lengkap dengan unit test.</p>
-          <div class="stack"><span>TypeScript</span><span>Bun</span><span>ElysiaJS</span><span>Drizzle</span></div>
-          <a class="link" href="https://github.com/alkauri/belajar-vibe-coding" target="_blank" rel="noopener">
-            Lihat repository
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
         </article>
 
-        <article class="project reveal d3">
+        <article class="project reveal d1" data-cat="web">
+          <img class="thumb" src="assets/projects/auth-api.webp" width="640" height="360" alt="Placeholder kategori Web untuk Auth REST API" loading="lazy" decoding="async">
+          <div class="top">
+            <h3>Auth REST API</h3>
+            <span class="tag">Web · Bun</span>
+          </div>
+          <p class="outcome">REST API autentikasi (register, login, session, logout) dengan Bun, ElysiaJS, Drizzle, dan unit test.</p>
+          <dl class="meta">
+            <div><dt>Peran</dt><dd>TODO(owner)</dd></div>
+            <div><dt>Tahun</dt><dd>2026</dd></div>
+          </dl>
+          <div class="stack"><span>TypeScript</span><span>Bun</span><span>ElysiaJS</span><span>Drizzle</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/alkauri/belajar-vibe-coding" target="_blank" rel="noopener">
+              Repo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project reveal d2" data-cat="data">
+          <img class="thumb" src="assets/projects/sentimen.webp" width="640" height="360" alt="Placeholder kategori Data untuk Analisis Sentimen Layanan Kampus" loading="lazy" decoding="async">
+          <div class="top">
+            <h3>Analisis Sentimen Layanan Kampus</h3>
+            <span class="tag">Data · Python</span>
+          </div>
+          <p class="outcome">Analisis sentimen layanan kampus menggunakan Python untuk mengolah teks opini menjadi insight yang bisa dibaca.</p>
+          <dl class="meta">
+            <div><dt>Peran</dt><dd>TODO(owner)</dd></div>
+            <div><dt>Tahun</dt><dd>2025</dd></div>
+          </dl>
+          <div class="stack"><span>Python</span><span>NLP</span><span>Data</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/alkauri/sentimen-analysis-of-campus-service" target="_blank" rel="noopener">
+              Repo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project reveal d3" data-cat="cv">
+          <img class="thumb" src="assets/projects/vision-pipeline.webp" width="640" height="360" alt="Placeholder kategori Computer Vision untuk Vision Pipeline Proposal Skripsi" loading="lazy" decoding="async">
           <div class="top">
             <h3>Vision Pipeline — Proposal Skripsi</h3>
             <span class="tag">CV · WIP</span>
           </div>
-          <p>Pipeline pengolahan citra dan klasifikasi berbasis PyTorch + OpenCV untuk kebutuhan riset skripsi Informatika.</p>
+          <p class="outcome">Pipeline pengolahan citra dan klasifikasi berbasis PyTorch, OpenCV, dan scikit-image untuk proposal skripsi.</p>
+          <dl class="meta">
+            <div><dt>Peran</dt><dd>Peneliti</dd></div>
+            <div><dt>Status</dt><dd>Proposal / WIP</dd></div>
+          </dl>
           <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span><span>scikit-image</span></div>
-          <button class="link" type="button" data-detail="cv-pipeline">
-            Lihat ringkasan
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+          <div class="links">
+            <button class="link" type="button" data-detail="cv-pipeline">
+              Studi kasus
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <span class="tag-muted">Repo menyusul</span>
+          </div>
         </article>
       </div>
 
-      <div class="gh-stats reveal">
-        <img src="https://github-readme-stats.vercel.app/api?username=alkauri&show_icons=true&theme=transparent&title_color=7dd3fc&icon_color=7dd3fc&text_color=93aec2" alt="GitHub stats Al Kauri" loading="lazy" />
-        <img src="https://github-readme-stats.vercel.app/api?username=alkauri&show_icons=true&langs=true&theme=transparent&title_color=7dd3fc&icon_color=7dd3fc&text_color=93aec2" alt="GitHub top languages Al Kauri" loading="lazy" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= RESEARCH ================= -->
-  <section id="research">
-    <div class="wrap">
-      <p class="eyebrow reveal">Riset &amp; Tulisan</p>
-      <h2 class="title reveal d1">Catatan riset — Computer Vision.</h2>
-      <p class="lead reveal d1">Dokumentasi mini eksperimen dari proposal skripsi Computer Vision.</p>
-
-      <div class="projects">
-        <article class="project reveal">
-          <div class="top">
-            <h3>Pengenalan Vision Pipeline</h3>
-            <span class="tag">CV</span>
+      <div class="gh-panel reveal" id="ghPanel">
+        <div class="gh-head">
+          <h3>Aktivitas GitHub (<span data-gh="publicRepos">31</span> repo publik)</h3>
+          <span class="gh-note">Bahasa utama per repo</span>
+        </div>
+        <div class="gh-grid">
+          <div class="gh-block">
+            <span class="gh-label">Bahasa teratas</span>
+            <ul class="gh-langs" id="ghLangs">
+              <li><span>HTML</span><b>8</b></li>
+              <li><span>Python</span><b>4</b></li>
+              <li><span>PHP</span><b>3</b></li>
+              <li><span>CSS</span><b>3</b></li>
+              <li><span>JavaScript</span><b>2</b></li>
+            </ul>
           </div>
-          <p>Merangkai pipeline dasar computer vision untuk proposal skripsi: preprocessing citra, ekstraksi fitur, pelatihan dasar dengan PyTorch, dan evaluasi metrik. Ini adalah bab pembuka dari eksperimen riset.</p>
-          <div class="stack"><span>Python</span><span>OpenCV</span><span>PyTorch</span></div>
-          <button class="link" type="button" data-detail="cv-pipeline">
-            Baca catatan
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </article>
-
-        <article class="project reveal d1">
-          <div class="top">
-            <h3>AI Agentic untuk Manajemen Eksperimen</h3>
-            <span class="tag">AI</span>
+          <div class="gh-block">
+            <span class="gh-label">Terbaru diperbarui</span>
+            <ul class="gh-recent" id="ghRecent">
+              <li><a href="https://github.com/alkauri/alkauri" target="_blank" rel="noopener">alkauri</a><span>2026</span></li>
+              <li><a href="https://github.com/alkauri/belajar-vibe-coding" target="_blank" rel="noopener">belajar-vibe-coding</a><span>TypeScript · 2026</span></li>
+              <li><a href="https://github.com/alkauri/Praktikum-IoT-Kelompok-4" target="_blank" rel="noopener">Praktikum-IoT-Kelompok-4</a><span>C++ · 2026</span></li>
+            </ul>
           </div>
-          <p>Menerapkan workflow agen AI pada pengelolaan eksperimen riset: auto-logging, eksperimen grid, dan dokumentasi iteratif untuk mempercepat validasi hipotesis.</p>
-          <div class="stack"><span>Python</span><span>AI Agent</span><span>Jupyter</span></div>
-          <button class="link" type="button" data-detail="ai-agentic">
-            Baca catatan
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -357,8 +371,8 @@
         <p class="eyebrow" style="justify-content:center">Kontak</p>
         <h2>Mari membangun sesuatu<br>yang berarti.</h2>
         <p>
-          Terbuka untuk diskusi seputar computer vision, pengembangan web,
-          atau kolaborasi project. Kabut sudah terbuka — silakan sapa.
+          Saat ini terbuka untuk peluang magang, proyek pengembangan web, dan kolaborasi riset Computer Vision.
+          Hubungi langsung melalui <a class="email-inline" href="mailto:alkauri44@gmail.com">alkauri44@gmail.com</a>.
         </p>
         <div class="socials">
           <a class="social" href="https://github.com/alkauri" target="_blank" rel="noopener">
@@ -377,10 +391,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>Salin Email</span>
           </button>
-          <a class="social" href="https://instagram.com/alkauri_07" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-            Instagram
-          </a>
         </div>
       </div>
 
@@ -417,9 +427,13 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year">2026</span> Al Kauri. Dibangun dengan tenang, seperti kabut yang membuka jalan.</span>
+    <div>
+      <span>© <span id="year">2026</span> Al Kauri.</span>
+      <span class="foot-attrib">Suisui &amp; Wuthering Waves © Kuro Games. Fan-made, non-komersial.</span>
+    </div>
     <div class="foot-right">
-      <span class="mono">GLACIO · SUISUI INSPIRED</span>
+      <a class="foot-link" href="https://github.com/alkauri/portfolio" target="_blank" rel="noopener">Source</a>
+      <a class="foot-link" href="#home">Ke atas ↑</a>
       <button class="sound-toggle" id="soundToggle" type="button" aria-label="Aktifkan efek suara" aria-pressed="false" title="Efek suara klik">
         <span id="soundToggleLabel">🔇</span>
       </button>

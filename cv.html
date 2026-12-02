@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CV — Al Kauri</title>
+<style>
+  @page{size:A4;margin:14mm 16mm}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:#111827;background:#fff;font-size:10.5pt;line-height:1.45;
+    max-width:780px;margin:0 auto;padding:24px;
+  }
+  @media print{body{padding:0;max-width:none}}
+  header{border-bottom:1.5px solid #1e293b;padding-bottom:10px;margin-bottom:12px}
+  h1{font-size:20pt;font-weight:700;letter-spacing:-0.01em;color:#0f172a}
+  .subtitle{font-size:10.5pt;color:#334155;margin-top:2px;font-weight:500}
+  .contact{font-size:9.5pt;color:#475569;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .contact a{color:#0f172a;text-decoration:none}
+  section{margin-bottom:12px}
+  h2{
+    font-size:10.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    color:#0f172a;border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-bottom:7px;
+  }
+  p{margin-bottom:4px;color:#1f2937}
+  .item{margin-bottom:8px}
+  .item-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;color:#0f172a}
+  .item-meta{font-size:9.5pt;color:#475569;font-weight:400;white-space:nowrap}
+  .item-sub{font-size:9.5pt;color:#334155;margin-bottom:2px}
+  ul{padding-left:16px;margin-top:2px}
+  li{margin-bottom:2px;color:#1f2937}
+  .skills-grid{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:10pt}
+  .skills-grid dt{font-weight:600;color:#0f172a}
+  .skills-grid dd{color:#1f2937}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Al Kauri</h1>
+    <div class="subtitle">Informatics Student · Web Developer · Computer Vision</div>
+    <div class="contact">
+      <span>Bengkulu, Indonesia</span>
+      <span><a href="mailto:alkauri44@gmail.com">alkauri44@gmail.com</a></span>
+      <span><a href="https://github.com/alkauri">github.com/alkauri</a></span>
+      <span><a href="https://linkedin.com/in/alkauri">linkedin.com/in/alkauri</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Ringkasan</h2>
+    <p>
+      Mahasiswa Informatika Universitas Bengkulu yang berfokus pada pengembangan sistem web
+      (Laravel, Bun/ElysiaJS) dan riset Computer Vision (PyTorch, OpenCV). Terbuka untuk
+      kesempatan magang dan kolaborasi pengembangan perangkat lunak.
+    </p>
+  </section>
+
+  <section>
+    <h2>Pendidikan</h2>
+    <div class="item">
+      <div class="item-head">
+        <span>Universitas Bengkulu — S1 Informatika</span>
+        <span class="item-meta">Bengkulu, Indonesia</span>
+      </div>
+      <div class="item-sub">Fokus Skripsi: Computer Vision (tahap proposal)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project</h2>
+    <div class="item">
+      <div class="item-head">
+        <span>E-SPPD KPU Bengkulu</span>
+        <span class="item-meta">Laravel · Filament · PHP · MySQL (2026)</span>
+      </div>
+      <ul>
+        <li>Sistem informasi perjalanan dinas berbasis Laravel dan Filament dengan alur pengajuan, persetujuan, dan pelaporan.</li>
+        <li>Repository: github.com/alkauri/e-sppd-kpu</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span>Auth REST API (belajar-vibe-coding)</span>
+        <span class="item-meta">TypeScript · Bun · ElysiaJS · Drizzle (2026)</span>
+      </div>
+      <ul>
+        <li>REST API autentikasi mencakup register, login, session, logout, dan unit test.</li>
+        <li>Repository: github.com/alkauri/belajar-vibe-coding</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span>Analisis Sentimen Layanan Kampus</span>
+        <span class="item-meta">Python · NLP (2025)</span>
+      </div>
+      <ul>
+        <li>Pengolahan dan analisis sentimen teks opini terkait layanan kampus menggunakan Python.</li>
+        <li>Repository: github.com/alkauri/sentimen-analysis-of-campus-service</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span>Vision Pipeline — Proposal Skripsi (WIP)</span>
+        <span class="item-meta">Python · PyTorch · OpenCV · scikit-image</span>
+      </div>
+      <ul>
+        <li>Perancangan pipeline pengolahan citra dan klasifikasi visual untuk kebutuhan riset skripsi Informatika.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Keahlian Teknis</h2>
+    <dl class="skills-grid">
+      <dt>Bahasa &amp; Web</dt>
+      <dd>Python, PHP, TypeScript, JavaScript, HTML, CSS, Laravel, Filament, Bun, ElysiaJS, Drizzle ORM</dd>
+      <dt>Data &amp; Vision</dt>
+      <dd>OpenCV, PyTorch, scikit-image, NumPy</dd>
+      <dt>Basis Data &amp; Tools</dt>
+      <dd>MySQL, Git, GitHub, VS Code</dd>
+    </dl>
+  </section>
+</body>
+</html>

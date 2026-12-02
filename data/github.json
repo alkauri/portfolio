@@ -1,0 +1,46 @@
+{
+  "updatedAt": "2026-12-02T10:21:07.207Z",
+  "publicRepos": 31,
+  "topLanguages": [
+    {
+      "name": "HTML",
+      "count": 8
+    },
+    {
+      "name": "Python",
+      "count": 4
+    },
+    {
+      "name": "PHP",
+      "count": 3
+    },
+    {
+      "name": "CSS",
+      "count": 3
+    },
+    {
+      "name": "JavaScript",
+      "count": 2
+    }
+  ],
+  "recent": [
+    {
+      "name": "portfolio",
+      "url": "https://github.com/alkauri/portfolio",
+      "language": "HTML",
+      "pushedAt": "2026-12-02T10:19:00Z"
+    },
+    {
+      "name": "alkauri",
+      "url": "https://github.com/alkauri/alkauri",
+      "language": null,
+      "pushedAt": "2026-12-02T09:49:49Z"
+    },
+    {
+      "name": "belajar-vibe-coding",
+      "url": "https://github.com/alkauri/belajar-vibe-coding",
+      "language": "TypeScript",
+      "pushedAt": "2026-12-02T06:35:14Z"
+    }
+  ]
+}

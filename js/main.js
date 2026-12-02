@@ -92,10 +92,64 @@
     });
   }
 
-  /* ---------- github stats fallback ---------- */
-  document.querySelectorAll(".gh-stats img").forEach(img => {
-    img.addEventListener("error", () => { img.style.display = "none"; });
-  });
+  /* ---------- project filters ---------- */
+  const filterGrid = document.querySelector(".projects[data-filterable]");
+  const filterBar = document.querySelector(".filters");
+  if (filterGrid && filterBar) {
+    filterBar.hidden = false;
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      const cat = btn.dataset.filter;
+      filterBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      filterGrid.querySelectorAll(".project").forEach((card) => {
+        card.hidden = cat !== "all" && card.dataset.cat !== cat;
+      });
+    });
+  }
+
+  /* ---------- github stats (native JSON) ---------- */
+  fetch("data/github.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      if (typeof data.publicRepos === "number") {
+        document.querySelectorAll('[data-gh="publicRepos"]').forEach((el) => {
+          el.textContent = String(data.publicRepos);
+        });
+      }
+      const langsEl = document.getElementById("ghLangs");
+      if (langsEl && Array.isArray(data.topLanguages) && data.topLanguages.length) {
+        langsEl.textContent = "";
+        data.topLanguages.forEach((lang) => {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          name.textContent = lang.name;
+          const count = document.createElement("b");
+          count.textContent = String(lang.count);
+          li.append(name, count);
+          langsEl.appendChild(li);
+        });
+      }
+      const recentEl = document.getElementById("ghRecent");
+      if (recentEl && Array.isArray(data.recent) && data.recent.length) {
+        recentEl.textContent = "";
+        data.recent.forEach((repo) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = repo.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = repo.name;
+          const meta = document.createElement("span");
+          const yr = repo.pushedAt ? new Date(repo.pushedAt).getFullYear() : "";
+          meta.textContent = [repo.language, yr].filter(Boolean).join(" · ");
+          li.append(a, meta);
+          recentEl.appendChild(li);
+        });
+      }
+    })
+    .catch(() => {});
 
   /* ---------- sound (single AudioContext + persisted) ---------- */
   const soundToggle = document.getElementById("soundToggle");
@@ -162,11 +216,10 @@
       "  clear     bersihkan terminal",
     ],
     skills: () => [
-      "SKILL MATRIX:",
-      "  [██████████] Python        - NLP, computer vision, deep learning",
-      "  [██████████] JavaScript/TS - web development, AI agentic",
-      "  [████████+++] PHP/Laravel   - backend & sistem",
-      "  [████████+++] OpenCV / PyTorch - computer vision",
+      "KEAHLIAN (BERDASARKAN REPO):",
+      "  Web & Backend : PHP, Laravel, Filament, TypeScript, Bun, ElysiaJS, Drizzle, HTML/CSS/JS",
+      "  Data & Vision : Python, OpenCV, PyTorch, scikit-image",
+      "  Pendukung     : MySQL, Git, GitHub, VS Code",
     ],
     waifu: () => [
       "SUISUI TERPANGGIL...",
@@ -270,23 +323,25 @@
   const modalStack = document.getElementById("modalStack");
   const modalClose = document.getElementById("modalClose");
   const detailData = {
-    "cv-pipeline": {
-      tag: "Computer Vision · Skripsi",
-      title: "Pengenalan Vision Pipeline",
+    "e-sppd": {
+      tag: "Web · Laravel & Filament",
+      title: "E-SPPD KPU Bengkulu",
       paragraphs: [
-        "Eksperimen ini menyusun alur kerja end-to-end untuk pengolahan citra digital dan klasifikasi visual sebagai fondasi proposal skripsi.",
-        "Tahapan mencakup normalisasi & augmentasi citra dengan OpenCV/scikit-image, ekstraksi fitur dan pelatihan model di PyTorch, serta evaluasi metrik (accuracy, F1-score, confusion matrix) yang terdokumentasi per run."
+        "Latar belakang: pengelolaan surat perintah perjalanan dinas (SPPD) membutuhkan alur yang rapi dari pengajuan hingga pelaporan.",
+        "Pendekatan: dibangun dengan Laravel dan panel admin Filament di atas basis data MySQL untuk menangani pengajuan, persetujuan, dan pelaporan.",
+        "Status & catatan: repository publik tersedia di github.com/alkauri/e-sppd-kpu. Peran spesifik, status produksi/prototipe, dan izin penyebutan instansi menunggu konfirmasi pemilik (TODO(owner))."
+      ],
+      stack: ["Laravel", "Filament", "PHP", "MySQL"]
+    },
+    "cv-pipeline": {
+      tag: "Computer Vision · Skripsi (WIP)",
+      title: "Vision Pipeline — Proposal Skripsi",
+      paragraphs: [
+        "Latar belakang: menyusun fondasi teknis pengolahan citra digital dan klasifikasi visual untuk proposal skripsi Informatika di Universitas Bengkulu.",
+        "Tahapan: normalisasi dan augmentasi citra (OpenCV, scikit-image), eksperimen pelatihan model di PyTorch, serta pencatatan metrik evaluasi.",
+        "Status: masih dalam tahap proposal / work in progress. Dataset spesifik, metrik awal, dan tautan repository menyusul (TODO(owner))."
       ],
       stack: ["Python", "OpenCV", "PyTorch", "scikit-image"]
-    },
-    "ai-agentic": {
-      tag: "AI Agentic · Workflow",
-      title: "AI Agentic untuk Manajemen Eksperimen",
-      paragraphs: [
-        "Mengotomasi pencatatan eksperimen riset agar tiap perubahan hyperparameter, preprocessing, dan hasil evaluasi langsung tercatat rapi.",
-        "Fokusnya menjaga iterasi tetap cepat tanpa kehilangan jejak reproduksibilitas antar percobaan."
-      ],
-      stack: ["Python", "AI Agent", "Jupyter"]
     }
   };
   if (modal) {
