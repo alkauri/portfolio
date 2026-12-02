@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -30,6 +30,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/cormorant-garamond-latin-600-normal.woff2">
 <link rel="preload" as="image" href="assets/suisui-540.webp" imagesrcset="assets/suisui-360.webp 360w, assets/suisui-540.webp 540w, assets/suisui-720.webp 720w" imagesizes="(max-width: 900px) 60vw, 420px" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.reveal{opacity:1;translate:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +45,6 @@
 </script>
 </head>
 <body>
-<noscript><style>.reveal{opacity:1;translate:none}</style></noscript>
 <a class="skip" href="#main">Lewati ke konten</a>
 
 <div class="bg-layers" aria-hidden="true">
@@ -80,7 +80,7 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
       </button>
     </nav>
-    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+    <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -188,7 +188,7 @@
       <p class="eyebrow reveal">Tentang</p>
       <h2 class="title reveal d1">Tenang di permukaan,<br>tajam di dalam.</h2>
 
-      <div class="about-grid" style="margin-top:40px">
+      <div class="about-grid">
         <div class="about-aside reveal d1">
           <div class="monogram" aria-hidden="true">AK</div>
           <p class="lead">
@@ -392,7 +392,7 @@
   <section id="contact">
     <div class="wrap">
       <div class="contact-box reveal">
-        <p class="eyebrow" style="justify-content:center">Kontak</p>
+        <p class="eyebrow">Kontak</p>
         <h2>Mari membangun sesuatu<br>yang berarti.</h2>
         <p>
           Saat ini terbuka untuk peluang magang, proyek pengembangan web, dan kolaborasi riset Computer Vision.
@@ -418,7 +418,7 @@
         </div>
       </div>
 
-      <div class="terminal-box reveal" id="terminalBox" role="region" aria-labelledby="termTitle">
+      <section class="terminal-box reveal" id="terminalBox" aria-labelledby="termTitle">
         <div class="term-head">
           <span id="termTitle">Resonance Echo · bash · session aktif</span>
           <button class="term-min" id="termMin" type="button" aria-expanded="true" aria-controls="termBody" aria-label="Minimalkan terminal">–</button>
@@ -427,10 +427,10 @@
           <div class="term-line" id="termLog" role="log" aria-live="polite">Coba perintah <b>help</b> — sistem resonance menyala.</div>
           <div class="term-line term-input-line">
             <span class="term-prompt">alkauri@glacio</span><span class="term-path">:~$</span>
-            <input class="term-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help / about / projects / theme / sound / clear" aria-label="Masukkan perintah terminal" />
+            <input class="term-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help / about / projects / theme / sound / clear" aria-label="Masukkan perintah terminal">
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </section>
 </main>
@@ -440,7 +440,7 @@
     <div class="modal-head">
       <div>
         <div class="modal-tag" id="modalTag"></div>
-        <h3 id="modalTitle"></h3>
+        <h3 id="modalTitle">Detail</h3>
       </div>
       <button class="modal-close" id="modalClose" type="button" aria-label="Tutup dialog">×</button>
     </div>
