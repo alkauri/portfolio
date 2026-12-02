@@ -69,7 +69,6 @@
 
   /* ---------- theme toggle ---------- */
   const themeToggle = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeToggleLabel");
   const themeColorMeta = document.getElementById("themeColorMeta");
   let isFusion = false;
   const applyTheme = (t) => {
@@ -77,7 +76,10 @@
     document.documentElement.setAttribute("data-theme", t);
     if (themeColorMeta) themeColorMeta.setAttribute("content", isFusion ? "#140303" : "#050a12");
     try { localStorage.setItem("theme", t); } catch (e) {}
-    if (themeLabel) themeLabel.textContent = isFusion ? "Glacio" : "Fusion";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isFusion));
+      themeToggle.setAttribute("aria-label", isFusion ? "Mode Glacio" : "Mode Fusion");
+    }
   };
   const initialTheme = (() => {
     try { const t = localStorage.getItem("theme"); if (t === "fusion" || t === "glacio") return t; } catch (e) {}
@@ -168,8 +170,9 @@
     ],
     waifu: () => [
       "SUISUI TERPANGGIL...",
-      "  Water Cloud Breath - 120/120",
-      "  Resonance frequency stable. ♥",
+      "  5★ Glacio · Rectifier",
+      "  Water Cloud Breath · 120/120",
+      "  Resonance frequency stable. ♥ istri sah",
     ],
     contact: () => [
       "SALURAN KONEKSI:",
@@ -258,8 +261,6 @@
       copyTimer = setTimeout(() => { if (labelSpan) labelSpan.textContent = "Salin Email"; }, 2200);
     });
   }
-  const printCvBtn = document.getElementById("printCvBtn");
-  if (printCvBtn) printCvBtn.addEventListener("click", () => window.print());
 
   /* ---------- detail modal ---------- */
   const modal = document.getElementById("detailModal");
@@ -315,12 +316,6 @@
       if (e.target === modal) modal.close();
     });
   }
-
-  /* ---------- breath meter ---------- */
-  requestAnimationFrame(() => {
-    const fill = document.getElementById("breathFill");
-    if (fill) fill.style.width = "100%";
-  });
 
   /* ---------- fan parallax ---------- */
   const art = document.getElementById("art");

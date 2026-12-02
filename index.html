@@ -55,8 +55,8 @@
       <a href="#research">Riset</a>
       <a href="#contact">Kontak</a>
       <a class="nav-cta" href="https://github.com/alkauri" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema Glacio/Fusion">
-        <span id="themeToggleLabel">Fusion</span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Mode Fusion" title="Ganti tema">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
       </button>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
@@ -70,32 +70,32 @@
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div>
-        <span class="hero-tag reveal"><i class="dot"></i>Glacio · Support Main</span>
+        <span class="hero-tag reveal"><i class="dot"></i>Terbuka untuk magang &amp; kolaborasi · Bengkulu</span>
         <h1 class="reveal d1">Al <span class="frost">Kauri</span></h1>
-        <p class="hero-sub reveal d1">Informatics Student — Computer Vision Enthusiast</p>
+        <p class="hero-sub reveal d1">Informatics Student · Web Developer · Computer Vision</p>
         <p class="hero-desc reveal d2">
-          Mahasiswa Informatika Universitas Bengkulu yang senang membangun hal-hal yang
-          <strong>berguna, rapi, dan bisa dipakai</strong>. Sedang mendalami pengolahan citra digital,
-          computer vision, dan eksperimen <strong>AI agentic</strong> untuk mempercepat pekerjaan nyata.
+          Mahasiswa Informatika Universitas Bengkulu. Saya membangun sistem web
+          (<strong>Laravel</strong>, <strong>Bun/ElysiaJS</strong>) dan menyiapkan proposal skripsi
+          di bidang <strong>computer vision</strong> dengan PyTorch dan OpenCV.
         </p>
         <div class="actions reveal d3">
           <a class="btn btn-primary" href="#projects">
             Lihat Project
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
+          <a class="btn btn-ghost" href="assets/cv-alkauri.pdf" download hidden>Unduh CV</a>
           <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
-          <button class="btn btn-ghost" id="printCvBtn" type="button">Simpan CV (PDF)</button>
         </div>
         <div class="mini-stats reveal d3">
-          <div><b>30+</b><span>Repository</span></div>
-          <div><b>CV</b><span>Fokus Riset</span></div>
-          <div><b>UB</b><span>Informatika</span></div>
+          <div><b data-gh="publicRepos">30</b><span>Repo publik</span></div>
+          <div><b>4</b><span>Project</span></div>
+          <div><b>Computer Vision</b><span>Proposal skripsi</span></div>
         </div>
       </div>
 
       <div class="art reveal d2" id="art">
         <div class="art-glow" aria-hidden="true"></div>
-        <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rings" aria-hidden="true"><i></i><i></i></div>
 
         <svg class="fan-bg" viewBox="0 0 400 400" aria-hidden="true">
           <defs>
@@ -145,22 +145,15 @@
         </svg>
 
         <div class="fan-wrap" id="fanWrap">
-          <div class="portrait">
-            <span class="pedestal" aria-hidden="true"></span>
-            <img src="assets/suisui.webp"
-                 alt="Suisui, resonator 5★ Glacio dengan senjata Rectifier dari Wuthering Waves"
-                 width="720" height="1090" decoding="async">
-            <span class="heart" title="Istri sah" aria-label="Istri sah">♥ istri sah</span>
-          </div>
-
-          <div class="portrait-info">
-            <span class="p-name">Suisui</span>
-            <span class="p-role">5★ <em>Glacio</em> · Rectifier</span>
-            <div class="breath" aria-hidden="true">
-              <div class="bar"><div class="fill" id="breathFill"></div></div>
-              <b>Water Cloud Breath</b> · 120 / 120
+          <figure class="portrait-fig">
+            <div class="portrait">
+              <span class="pedestal" aria-hidden="true"></span>
+              <img src="assets/suisui.webp"
+                   alt="Ilustrasi Suisui, karakter Glacio dari Wuthering Waves"
+                   width="720" height="1090" decoding="async">
             </div>
-          </div>
+            <figcaption class="fan-credit">Fan art · Suisui — Wuthering Waves</figcaption>
+          </figure>
         </div>
       </div>
     </div>

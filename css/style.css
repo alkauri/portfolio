@@ -167,6 +167,7 @@
     display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;
     font-size:13.5px;letter-spacing:.02em;transition:.3s var(--ease);cursor:pointer;border:1px solid transparent;
   }
+  .btn[hidden]{display:none}
   .btn-primary{
     background:linear-gradient(135deg,var(--ice),var(--ice-2) 55%,var(--ice-3));
     color:#04121d;font-weight:600;box-shadow:0 8px 30px rgba(var(--ice-rgb),.22);
@@ -188,16 +189,15 @@
   }
   .rings{position:absolute;width:420px;height:420px;pointer-events:none}
   .rings i{
-    position:absolute;inset:0;border:1px solid rgba(150,220,245,.16);border-radius:50%;
+    position:absolute;inset:0;border:1px solid rgba(150,220,245,.10);border-radius:50%;
     animation:ring 9s linear infinite;
   }
-  .rings i:nth-child(2){inset:34px;animation-duration:13s;animation-direction:reverse;border-style:dashed}
-  .rings i:nth-child(3){inset:68px;animation-duration:18s;border-color:rgba(150,220,245,.10)}
+  .rings i:nth-child(2){inset:38px;animation-duration:13s;animation-direction:reverse;border-style:dashed;border-color:rgba(150,220,245,.07)}
   @keyframes ring{to{transform:rotate(360deg)}}
 
   /* faint fan emblem behind the character */
   .fan-bg{
-    position:absolute;width:min(600px,128%);top:-3%;z-index:0;opacity:.13;
+    position:absolute;width:min(600px,128%);top:-3%;z-index:0;opacity:.09;
     pointer-events:none;user-select:none;
   }
 
@@ -215,43 +215,13 @@
     width:64%;height:26px;border-radius:50%;z-index:0;
     background:radial-gradient(ellipse at center,rgba(125,211,252,.38),rgba(125,211,252,0) 70%);
   }
-  .heart{
-    position:absolute;z-index:2;top:0;right:-14px;
-    display:inline-flex;align-items:center;gap:5px;
-    height:27px;padding:0 11px;border-radius:999px;
-    border:1px solid rgba(255,194,212,.45);background:rgba(8,17,29,.82);
-    color:#ffc2d4;font-family:"JetBrains Mono",monospace;font-size:11px;
-    letter-spacing:.12em;text-transform:lowercase;white-space:nowrap;cursor:help;
-    box-shadow:0 0 18px rgba(var(--ice-rgb),.22);
-  }
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
-  .portrait-info{
-    position:relative;z-index:2;margin-top:8px;text-align:center;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
+  .portrait-fig{width:100%;display:flex;flex-direction:column;align-items:center}
+  .fan-credit{
+    margin-top:10px;text-align:center;font:500 11px/1.4 "JetBrains Mono",monospace;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   }
-  .portrait-info .p-name{
-    font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;
-    line-height:1.1;color:var(--ice);letter-spacing:.02em;
-  }
-  .portrait-info .p-role{
-    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--muted);
-  }
-  .portrait-info .p-role em{font-style:normal;color:var(--ice-2)}
-
-  .breath{
-    margin-top:12px;width:min(265px,100%);text-align:center;font-family:"JetBrains Mono",monospace;
-    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  }
-  .breath .bar{height:3px;border-radius:99px;background:rgba(125,211,252,.14);overflow:hidden;margin-bottom:7px}
-  .breath .fill{
-    height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,var(--ice-3),var(--ice));
-    box-shadow:0 0 12px var(--glow);
-    transition:width 2.2s var(--ease) .4s;
-  }
-  .breath b{color:var(--ice);font-weight:500}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
@@ -360,13 +330,14 @@
   .reveal.d2{transition-delay:.08s}
   .reveal.d3{transition-delay:.12s}
 
-  /* ---------- theme toggle ---------- */
-  .theme-toggle{
-    border:1px solid rgba(var(--ice-rgb),.35);border-radius:999px;padding:8px 16px;
-    background:transparent;color:var(--ice);font-family:"JetBrains Mono",monospace;font-size:11px;
-    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease);
+  /* ---------- theme toggle (icon button) ---------- */
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border:1px solid rgba(var(--ice-rgb),.35);border-radius:999px;
+    background:transparent;color:var(--ice);cursor:pointer;transition:.3s var(--ease);
   }
-  .theme-toggle:hover{background:rgba(var(--ice-rgb),.12);box-shadow:0 0 24px rgba(var(--ice-rgb),.18)}
+  .icon-btn:hover{background:rgba(var(--ice-rgb),.12);box-shadow:0 0 24px rgba(var(--ice-rgb),.18)}
+  .icon-btn[aria-pressed="true"]{border-color:rgba(var(--ice-rgb),.6);background:rgba(var(--ice-rgb),.14)}
 
   /* ---------- github stats ---------- */
   .gh-stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
@@ -440,17 +411,18 @@
   }
 
   @media (max-width:720px){
-    .nav-links .theme-toggle{width:100%;border:1px solid var(--line);border-radius:10px;
-      background:transparent;justify-content:center;margin-top:8px;}
+    .nav-links .icon-btn{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;
+      background:transparent;margin-top:8px;}
     .term-body{height:170px;padding:12px 14px;}
   }
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
-    .hero-grid,.about-grid{grid-template-columns:1fr;gap:44px}
-    .art{min-height:520px;order:-1}
-    .rings{width:320px;height:320px}
-    .fan-wrap{width:min(320px,44vh,74vw)}
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:32px}
+    .art{order:0;min-height:0;margin-top:8px}
+    .fan-wrap{width:min(240px,60vw)}
+    .rings{display:none}
+    .fan-bg{opacity:.06}
     section{padding:74px 0}
   }
   @media (max-width:720px){
